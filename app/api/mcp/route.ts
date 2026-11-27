@@ -576,10 +576,15 @@ export async function POST(request: Request): Promise<Response> {
   if (requests.length === 0) {
     return json(rpcError(null, -32600, "Invalid Request: batch must not be empty."));
   }
+  if (isBatch && requests.length > 10) {
+    return json(rpcError(null, -32600, "Invalid Request: batch must not exceed 10 entries."));
+  }
 
-  const responses = (await Promise.all(requests.map(handleRpc))).filter(
-    (response): response is JsonObject => response !== null,
-  );
+  const responses: JsonObject[] = [];
+  for (const request of requests) {
+    const response = await handleRpc(request);
+    if (response !== null) responses.push(response);
+  }
 
   if (!responses.length) {
     return new Response(null, { status: 202, headers: CORS_HEADERS });

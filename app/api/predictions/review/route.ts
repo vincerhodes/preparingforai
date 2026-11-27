@@ -49,9 +49,13 @@ export async function POST(request: Request): Promise<NextResponse> {
   if (typeof payload !== "object" || payload === null) {
     return NextResponse.json({ error: "Invalid review" }, { status: 400 });
   }
-  const id = "id" in payload ? payload.id : undefined;
-  if (typeof id !== "string" || !id.trim()) {
+  const rawId = "id" in payload ? payload.id : undefined;
+  if (typeof rawId !== "string" || !rawId.trim()) {
     return NextResponse.json({ error: "Invalid review" }, { status: 400 });
+  }
+  const id = rawId.trim();
+  if (id.length > 128 || !getPredictions().some((prediction) => prediction.id === id)) {
+    return NextResponse.json({ error: "Unknown prediction" }, { status: 400 });
   }
 
   const resolve =
