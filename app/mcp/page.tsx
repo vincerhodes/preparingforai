@@ -57,27 +57,31 @@ const TOOL_GUIDES = [
   },
   {
     name: "list_episodes",
-    description: "Browse the newest-first catalog and filter for a season, format, or era.",
+    description: "Browse the newest-first catalog and filter by season, format, era, or prediction episodes only.",
     signature: `{
   season?: number,
   format?: "debate" | "deep-dive" | "guest" | "special",
   era?: "peak" | "early" | "recent",
+  predictions_only?: boolean,    // default false
   limit?: number                 // default 25, max 100
 }`,
-    result: "Slugs, titles, dates, durations, formats, eras, summaries, and episode URLs.",
+    result: "Slugs, titles, dates, durations, formats, eras, summaries, prediction-episode flags, and episode URLs.",
   },
   {
     name: "search_predictions",
-    description: "Audit past calls by topic, host, category, or outcome, with optional live market odds.",
+    description: "Audit formal on-the-record predictions (default) or the full archive of on-air takes, with optional live Polymarket odds and Bull/Bear benchmarks.",
     signature: `{
   query?: string,
   host?: string,
+  episode_slug?: string,
+  tier?: "official" | "casual" | "all", // default "official"
   category?: "dated" | "open-ended",
   status?: "correct" | "incorrect" | "partial" | "pending" | "unresolved",
   include_polymarket?: boolean,  // default true
+  include_benchmarks?: boolean,  // default false
   limit?: number                 // default 25, max 100
 }`,
-    result: "Prediction claims, quotes, outcomes, source episodes, timestamps, and optional Polymarket odds.",
+    result: "Official or archived prediction claims, quotes, outcomes, source episodes, timestamps, and optional Polymarket odds.",
   },
   {
     name: "get_host_profile",

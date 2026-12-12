@@ -9,6 +9,11 @@ import {
   getEpisodeBySlug,
   getPredictionsByEpisode,
 } from "@/lib/catalog";
+import {
+  getPredictionEpisodeBySlug,
+  isOfficialPrediction,
+} from "@/lib/prediction-episodes";
+import { applyReviewsToPredictions } from "@/lib/reviews";
 import type { Prediction } from "@/lib/types";
 
 export const revalidate = 3600;
@@ -97,7 +102,12 @@ export default async function EpisodeDetailPage({
   const episode = getEpisodeBySlug(slug);
   if (!episode) notFound();
 
-  const predictions = getPredictionsByEpisode(slug);
+  const predictions = applyReviewsToPredictions(getPredictionsByEpisode(slug), {
+    includeRejected: false,
+  });
+  const officialPredictions = predictions.filter(isOfficialPrediction);
+  const archiveTakes = predictions.filter((p) => !isOfficialPrediction(p));
+  const predictionSpotlight = getPredictionEpisodeBySlug(slug);
 
   return (
     <div>
@@ -131,6 +141,11 @@ export default async function EpisodeDetailPage({
         )}
         {episode.era === "peak" && (
           <Badge className="border-pink-400/60 text-pink-400">Peak Era</Badge>
+        )}
+        {predictionSpotlight && (
+          <Badge className="border-accent/60 bg-accent/10 text-accent">
+            ★ {predictionSpotlight.kindLabel}
+          </Badge>
         )}
         {episode.date && (
           <time dateTime={episode.date}>{formatDate(episode.date)}</time>
@@ -190,17 +205,28 @@ export default async function EpisodeDetailPage({
         )}
       </div>
 
-      {predictions.length > 0 && (
+      {officialPredictions.length > 0 && (
         <>
           <h2 className="mt-8 flex items-center gap-2 text-lg font-bold text-foreground before:h-4 before:w-[3px] before:rounded-sm before:bg-accent">
-            Predictions Made in This Episode
+            Official Predictions Made in This Episode
           </h2>
-          <div className="mt-3 rounded-lg border border-border bg-surface p-5">
+          <div className="mt-3 rounded-lg border border-accent/40 bg-surface p-5">
+            {predictionSpotlight && (
+              <p className="mb-3 text-xs text-muted">
+                Segment:{" "}
+                <span className="font-semibold text-foreground">
+                  {predictionSpotlight.segmentTitle}
+                </span>
+                {predictionSpotlight.timestampSec > 0 && (
+                  <> · starts at [{formatTimestamp(predictionSpotlight.timestampSec)}]</>
+                )}
+              </p>
+            )}
             <ul className="divide-y divide-border/60">
-              {predictions.map((prediction) => (
+              {officialPredictions.map((prediction) => (
                 <li
                   key={prediction.id}
-                  className="flex flex-wrap items-center gap-2 py-2"
+                  className="flex flex-wrap items-center gap-2 py-2.5"
                 >
                   <span className="min-w-[200px] flex-1 text-sm text-foreground">
                     {prediction.claim}
@@ -222,6 +248,38 @@ export default async function EpisodeDetailPage({
             </ul>
           </div>
         </>
+      )}
+
+      {archiveTakes.length > 0 && (
+        <details className="mt-6 rounded-lg border border-border bg-surface/60 p-4">
+          <summary className="cursor-pointer text-sm font-semibold text-muted hover:text-foreground">
+            Other On-Air Takes Logged from This Episode ({archiveTakes.length})
+          </summary>
+          <ul className="mt-3 divide-y divide-border/60">
+            {archiveTakes.map((prediction) => (
+              <li
+                key={prediction.id}
+                className="flex flex-wrap items-center gap-2 py-2"
+              >
+                <span className="min-w-[200px] flex-1 text-sm text-muted">
+                  {prediction.claim}
+                </span>
+                <Badge className={hostBadgeClass(prediction.host)}>
+                  {prediction.host}
+                </Badge>
+                <Badge className={STATUS_STYLES[prediction.status]}>
+                  {prediction.status}
+                </Badge>
+                <Link
+                  href={`/predictions#pred-${prediction.id}`}
+                  className="rounded-full border border-border bg-background px-3 py-1 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+                >
+                  View in archive &rarr;
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
 
       <h2 className="mt-8 flex items-center gap-2 text-lg font-bold text-foreground before:h-4 before:w-[3px] before:rounded-sm before:bg-accent">

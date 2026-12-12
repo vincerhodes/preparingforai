@@ -8,6 +8,10 @@ import {
   searchCatalog,
 } from "@/lib/catalog";
 import { hydratePredictionsWithPolymarket } from "@/lib/polymarket";
+import {
+  getPredictionEpisodeBySlug,
+  isOfficialPrediction,
+} from "@/lib/prediction-episodes";
 import { applyReviewsToPredictions } from "@/lib/reviews";
 import type {
   BenchmarkPrediction,
@@ -33,6 +37,7 @@ const DOCS = `${site.url}/mcp`;
 const FORMATS = ["debate", "deep-dive", "guest", "special"] as const;
 const ERAS = ["peak", "early", "recent"] as const;
 const PREDICTION_CATEGORIES = ["dated", "open-ended"] as const;
+const PREDICTION_TIERS = ["official", "casual", "all"] as const;
 const PREDICTION_STATUSES = [
   "correct",
   "incorrect",
@@ -97,13 +102,18 @@ const TOOLS = [
   {
     name: "list_episodes",
     description:
-      "List the newest-first episode catalog with slugs, dates, durations, formats, eras, and summaries.",
+      "List the newest-first episode catalog with slugs, dates, durations, formats, eras, summaries, and prediction-episode flags. Set predictions_only=true to return only official prediction episodes and segments.",
     inputSchema: {
       type: "object",
       properties: {
         season: { type: "number", description: "Filter by season number." },
         format: { type: "string", enum: FORMATS },
         era: { type: "string", enum: ERAS },
+        predictions_only: {
+          type: "boolean",
+          description: "Return only episodes that feature official prediction rounds or add-ons.",
+          default: false,
+        },
         limit: {
           type: "number",
           description: "Maximum episodes to return.",
@@ -117,12 +127,20 @@ const TOOLS = [
   {
     name: "search_predictions",
     description:
-      "Search the predictions ledger by claim, quote, topic, host, category, or status, optionally including live Polymarket odds. Add include_benchmarks to also search the Bull & Bear benchmark predictions (Ed Zitron, Sam Altman) — benchmarks are included automatically when host is a benchmark pundit.",
+      "Search the predictions ledger by claim, quote, topic, host, episode, category, status, or tier, optionally including live Polymarket odds. Defaults to tier='official' (formal predictions from dedicated prediction episodes/segments); pass tier='all' or tier='casual' to include the wider archive of passing on-air takes. Add include_benchmarks to also search Bull & Bear benchmarks (Ed Zitron, Sam Altman).",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "Optional words to find in predictions and topics." },
         host: { type: "string", description: "Filter by host, such as Jimmy or Matt." },
+        episode_slug: { type: "string", description: "Filter to a specific episode slug." },
+        tier: {
+          type: "string",
+          enum: PREDICTION_TIERS,
+          description:
+            "Filter by tier: 'official' (default, formal predictions from prediction episodes/segments), 'casual' (wider archive of on-air takes), or 'all'.",
+          default: "official",
+        },
         category: { type: "string", enum: PREDICTION_CATEGORIES },
         status: { type: "string", enum: PREDICTION_STATUSES },
         include_polymarket: {
@@ -259,12 +277,25 @@ function serializeMatch(match: TranscriptSnippetMatch) {
   };
 }
 
-function serializePrediction<T extends { episodeSlug: string; timestampSec: number }>(prediction: T): T & {
+function serializePrediction<
+  T extends { episodeSlug: string; timestampSec: number; tier?: string; featured?: boolean },
+>(
+  prediction: T,
+): T & {
   episodeUrl: string;
   timestamp: string;
+  tier: "official" | "casual";
+  featured: boolean;
+  isPredictionEpisode: boolean;
 } {
+  const official = prediction.tier
+    ? prediction.tier === "official"
+    : Boolean(prediction.featured);
   return {
     ...prediction,
+    tier: official ? "official" : "casual",
+    featured: official,
+    isPredictionEpisode: Boolean(getPredictionEpisodeBySlug(prediction.episodeSlug)),
     episodeUrl: episodeUrl(prediction.episodeSlug),
     timestamp: `[${formatTimestamp(prediction.timestampSec)}]`,
   };
@@ -317,14 +348,33 @@ async function executeTool(name: string, args: JsonObject): Promise<string> {
             )
             .map((turn) => ({ ...turn, timestamp: `[${formatTimestamp(turn.startTime)}]` }))
         : undefined;
-      const predictions = getPredictions()
+      const reviewed = applyReviewsToPredictions(getPredictions(), {
+        includeRejected: false,
+      });
+      const predictions = reviewed
         .filter((prediction) => prediction.episodeSlug === episode.slug)
+        .sort((a, b) => Number(isOfficialPrediction(b)) - Number(isOfficialPrediction(a)))
         .map(serializePrediction);
+      const spotlight = getPredictionEpisodeBySlug(episode.slug);
 
       return JSON.stringify(
         {
           ...metadata,
           url: episodeUrl(episode.slug),
+          isPredictionEpisode: Boolean(spotlight),
+          ...(spotlight
+            ? {
+                predictionSpotlight: {
+                  shortTitle: spotlight.shortTitle,
+                  kindLabel: spotlight.kindLabel,
+                  segmentTitle: spotlight.segmentTitle,
+                  timestampSec: spotlight.timestampSec,
+                  timestamp: `[${formatTimestamp(spotlight.timestampSec)}]`,
+                  blurb: spotlight.blurb,
+                },
+              }
+            : {}),
+          officialPredictionCount: predictions.filter((p) => p.featured).length,
           chapters: chapters.map((chapter, index) => ({
             ...chapter,
             index,
@@ -339,31 +389,72 @@ async function executeTool(name: string, args: JsonObject): Promise<string> {
     }
 
     case "list_episodes": {
-      validateKeys(args, ["season", "format", "era", "limit"]);
+      validateKeys(args, ["season", "format", "era", "predictions_only", "limit"]);
       const season = optionalInteger(args, "season", { min: 1 });
       const format = optionalEnum(args, "format", FORMATS);
       const era = optionalEnum(args, "era", ERAS);
+      const predictionsOnly = optionalBoolean(args, "predictions_only", false);
       const limit = optionalInteger(args, "limit", { default: 25, min: 1, max: 100 }) ?? 25;
+      const officialBySlug = new Map<string, number>();
+      for (const prediction of applyReviewsToPredictions(getPredictions(), {
+        includeRejected: false,
+      })) {
+        if (isOfficialPrediction(prediction)) {
+          officialBySlug.set(
+            prediction.episodeSlug,
+            (officialBySlug.get(prediction.episodeSlug) ?? 0) + 1,
+          );
+        }
+      }
       const episodes = getCatalog()
         .filter(
           (episode) =>
             (season === undefined || episode.season === season) &&
             (!format || episode.format === format) &&
-            (!era || episode.era === era),
+            (!era || episode.era === era) &&
+            (!predictionsOnly || Boolean(getPredictionEpisodeBySlug(episode.slug))),
         )
         .slice(0, limit)
-        .map((episode) => ({
-          ...episode,
-          url: episodeUrl(episode.slug),
-          duration: formatTimestamp(episode.durationSec),
-        }));
+        .map((episode) => {
+          const spotlight = getPredictionEpisodeBySlug(episode.slug);
+          return {
+            ...episode,
+            url: episodeUrl(episode.slug),
+            duration: formatTimestamp(episode.durationSec),
+            isPredictionEpisode: Boolean(spotlight),
+            officialPredictionCount: officialBySlug.get(episode.slug) ?? 0,
+            ...(spotlight
+              ? {
+                  predictionSpotlight: {
+                    shortTitle: spotlight.shortTitle,
+                    kindLabel: spotlight.kindLabel,
+                    segmentTitle: spotlight.segmentTitle,
+                    timestampSec: spotlight.timestampSec,
+                    timestamp: `[${formatTimestamp(spotlight.timestampSec)}]`,
+                  },
+                }
+              : {}),
+          };
+        });
       return JSON.stringify({ count: episodes.length, episodes }, null, 2);
     }
 
     case "search_predictions": {
-      validateKeys(args, ["query", "host", "category", "status", "include_polymarket", "include_benchmarks", "limit"]);
+      validateKeys(args, [
+        "query",
+        "host",
+        "episode_slug",
+        "tier",
+        "category",
+        "status",
+        "include_polymarket",
+        "include_benchmarks",
+        "limit",
+      ]);
       const query = optionalString(args, "query");
       const host = optionalString(args, "host");
+      const episodeSlug = optionalString(args, "episode_slug");
+      const tier = optionalEnum(args, "tier", PREDICTION_TIERS) ?? "official";
       const category = optionalEnum(args, "category", PREDICTION_CATEGORIES) as
         | PredictionCategory
         | undefined;
@@ -380,10 +471,17 @@ async function executeTool(name: string, args: JsonObject): Promise<string> {
           (pundit) => pundit.toLocaleLowerCase() === host.toLocaleLowerCase(),
         );
       const includeBenchmarks = includeBenchmarksParam || hostMatchesBenchmark;
-      let predictions = applyReviewsToPredictions(getPredictions(), {
+      const allReviewed = applyReviewsToPredictions(getPredictions(), {
         includeRejected: false,
-      })
+      });
+      const officialCount = allReviewed.filter(isOfficialPrediction).length;
+      const archiveCount = allReviewed.length - officialCount;
+      let predictions = allReviewed
         .filter((prediction) => {
+          const official = isOfficialPrediction(prediction);
+          if (tier === "official" && !official) return false;
+          if (tier === "casual" && official) return false;
+          if (episodeSlug && prediction.episodeSlug !== episodeSlug) return false;
           const searchable = [
             prediction.claim,
             prediction.quote,
@@ -438,6 +536,9 @@ async function executeTool(name: string, args: JsonObject): Promise<string> {
 
       return JSON.stringify(
         {
+          tierFilter: tier,
+          officialCount,
+          archiveCount,
           count: predictions.length + benchmarks.length,
           predictions: predictions.map(serializePrediction),
           ...(includeBenchmarks
@@ -462,16 +563,21 @@ async function executeTool(name: string, args: JsonObject): Promise<string> {
       if (!host) throw new Error('Parameter "host" is required and must be "Jimmy" or "Matt".');
       const profile = getHostProfiles()[host];
       if (!profile) throw new Error(`No host profile found for ${host}.`);
-      const predictions = getPredictions().filter(
+      const hostPredictions = applyReviewsToPredictions(getPredictions(), {
+        includeRejected: false,
+      }).filter(
         (prediction) => prediction.host.toLocaleLowerCase() === host.toLocaleLowerCase(),
       );
+      const officialPredictions = hostPredictions.filter(isOfficialPrediction);
       const scorecard = {
-        total: predictions.length,
-        correct: predictions.filter((prediction) => prediction.status === "correct").length,
-        incorrect: predictions.filter((prediction) => prediction.status === "incorrect").length,
-        partial: predictions.filter((prediction) => prediction.status === "partial").length,
-        pending: predictions.filter((prediction) => prediction.status === "pending").length,
-        unresolved: predictions.filter((prediction) => prediction.status === "unresolved").length,
+        scope: "official" as const,
+        total: officialPredictions.length,
+        correct: officialPredictions.filter((prediction) => prediction.status === "correct").length,
+        incorrect: officialPredictions.filter((prediction) => prediction.status === "incorrect").length,
+        partial: officialPredictions.filter((prediction) => prediction.status === "partial").length,
+        pending: officialPredictions.filter((prediction) => prediction.status === "pending").length,
+        unresolved: officialPredictions.filter((prediction) => prediction.status === "unresolved").length,
+        archiveOnAirTakesCount: hostPredictions.length - officialPredictions.length,
       };
       const rated = scorecard.correct + scorecard.incorrect + scorecard.partial;
       return JSON.stringify(

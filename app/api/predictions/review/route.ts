@@ -7,8 +7,9 @@ import {
   castPredictionVote,
   getReviewMap,
   resolveDispute,
+  setPredictionTier,
 } from "@/lib/reviews";
-import type { HostVote, ReviewStatus, Voter } from "@/lib/types";
+import type { HostVote, PredictionTier, ReviewStatus, Voter } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,6 +17,7 @@ export const dynamic = "force-dynamic";
 const VOTERS: Voter[] = ["jimmy", "matt"];
 const HOST_VOTES: HostVote[] = ["approve", "reject"];
 const DISPUTE_RESOLUTIONS: ReviewStatus[] = ["approved", "rejected"];
+const TIERS: PredictionTier[] = ["official", "casual"];
 
 async function isAdmin(): Promise<boolean> {
   const cookieStore = await cookies();
@@ -56,6 +58,23 @@ export async function POST(request: Request): Promise<NextResponse> {
   const id = rawId.trim();
   if (id.length > 128 || !getPredictions().some((prediction) => prediction.id === id)) {
     return NextResponse.json({ error: "Unknown prediction" }, { status: 400 });
+  }
+
+  const tier = "tier" in payload ? payload.tier : undefined;
+  if (tier !== undefined) {
+    if (typeof tier !== "string" || !TIERS.includes(tier as PredictionTier)) {
+      return NextResponse.json({ error: "Invalid tier" }, { status: 400 });
+    }
+    const entry = setPredictionTier(id, tier as PredictionTier);
+    return NextResponse.json({
+      ok: true,
+      id,
+      tier: entry.tier,
+      featured: entry.tier === "official",
+      reviewStatus: entry.reviewStatus,
+      reviewVotes: entry.votes ?? {},
+      updatedAt: entry.updatedAt,
+    });
   }
 
   const resolve =

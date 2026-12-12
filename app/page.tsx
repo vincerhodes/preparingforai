@@ -4,7 +4,8 @@ import BuzzsproutPlayer from "@/components/BuzzsproutPlayer";
 import EpisodeCard from "@/components/EpisodeCard";
 import PlaceholderNotice from "@/components/PlaceholderNotice";
 import { getAllArticles } from "@/lib/articles";
-import { getCatalog, getPredictions } from "@/lib/catalog";
+import { getCatalog, getOfficialPredictions } from "@/lib/catalog";
+import { PREDICTION_EPISODES } from "@/lib/prediction-episodes";
 import type { Episode } from "@/lib/episodes";
 import { getEpisodes } from "@/lib/episodes";
 import type { EpisodeMeta } from "@/lib/types";
@@ -31,7 +32,7 @@ export default async function Home() {
   const [episodes, articles, predictions] = await Promise.all([
     catalog.length > 0 ? Promise.resolve(catalog) : getEpisodes(),
     Promise.resolve(getAllArticles()),
-    Promise.resolve(getPredictions()),
+    Promise.resolve(getOfficialPredictions()),
   ]);
   const latestEpisodes: HomeEpisode[] = episodes.slice(0, 5);
   const latestArticles = articles.slice(0, 3);
@@ -172,11 +173,12 @@ export default async function Home() {
                 {predictions.length}
               </p>
               <p className="mt-1 text-sm font-semibold text-foreground">
-                Tracked predictions
+                Official predictions
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                Every forecast Matt and Jimmy have made, with outcomes and
-                receipts — updated as each one resolves.
+                On-the-record calls from {PREDICTION_EPISODES.length} prediction
+                episodes &amp; segments — scored with receipts and live
+                Polymarket odds.
               </p>
               <p className="mt-3 text-sm font-medium text-accent transition-colors hover:text-accent-hover">
                 Browse predictions &rarr;

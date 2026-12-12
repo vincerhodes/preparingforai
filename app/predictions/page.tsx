@@ -4,6 +4,7 @@ import PredictionsBoard from "@/components/PredictionsBoard";
 import { ADMIN_COOKIE_NAME, verifyAdminToken } from "@/lib/admin-auth";
 import { getBenchmarkPredictions, getPredictions } from "@/lib/catalog";
 import { hydratePredictionsWithPolymarket } from "@/lib/polymarket";
+import { PREDICTION_EPISODES } from "@/lib/prediction-episodes";
 import { applyReviewsToPredictions } from "@/lib/reviews";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Predictions",
   description:
-    "Every dated and open-ended prediction from the show, extracted from transcripts and verified against the web once the target date passes — benchmarked against Ed Zitron and Sam Altman, with live Polymarket odds on the open ones.",
+    "Jimmy and Matt's official on-the-record AI predictions from dedicated prediction episodes and segments — verified once target dates pass, benchmarked against Ed Zitron and Sam Altman, with live Polymarket odds.",
 };
 
 export default async function PredictionsPage() {
@@ -33,19 +34,19 @@ export default async function PredictionsPage() {
         Predictions Tracker
       </h1>
       <p className="mt-2 text-muted">
-        Every claim Jimmy, Matt and guests make on air is extracted from the
-        episode transcripts, dated where possible, and logged here. Once a
-        target date passes we verify the outcome on the web and score it —
-        hits, misses and partials. Jimmy &amp; Matt&apos;s on-air scorecard sits
-        beside Bull &amp; Bear benchmarks (<strong>Ed Zitron</strong> and{" "}
-        <strong>Sam Altman</strong>) for comparison, and open bets are linked to
-        live Polymarket markets so you can watch the odds move.
+        Jimmy &amp; Matt&apos;s official on-the-record predictions from
+        dedicated prediction episodes and segments — dated, verified against
+        real outcomes, and benchmarked against{" "}
+        <strong>Ed Zitron</strong> and <strong>Sam Altman</strong>, with live
+        Polymarket odds on the open calls. Want the wider transcript archive of
+        passing on-air takes too? Switch tabs below.
       </p>
 
       <div className="mt-8">
         <PredictionsBoard
           predictions={hydratedPredictions}
           benchmarks={hydratedBenchmarks}
+          predictionEpisodes={[...PREDICTION_EPISODES]}
           initialIsAdmin={isAdmin}
         />
       </div>

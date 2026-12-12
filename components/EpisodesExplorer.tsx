@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import EpisodeCard from "@/components/EpisodeCard";
+import { getPredictionEpisodeBySlug } from "@/lib/prediction-episodes";
 import type { EpisodeMeta, TranscriptSnippetMatch } from "@/lib/types";
 
 type SeasonFilter = "All" | "S4" | "S3" | "S2" | "S1";
@@ -72,6 +73,7 @@ export default function EpisodesExplorer({
   const [season, setSeason] = useState<SeasonFilter>("All");
   const [format, setFormat] = useState<FormatFilter>("All");
   const [era, setEra] = useState<EraFilter>("All");
+  const [predictionsOnly, setPredictionsOnly] = useState(false);
   const [response, setResponse] = useState<SearchResponse | null>(null);
 
   useEffect(() => {
@@ -108,16 +110,29 @@ export default function EpisodesExplorer({
   const searching = searchKey !== "" && response?.key !== searchKey;
 
   const episodes: DisplayEpisode[] = useMemo(() => {
-    if (searchKey) return response?.episodes ?? [];
-    return initialEpisodes.filter((episode) => {
-      if (season !== "All" && episode.season !== Number(season.slice(1)))
-        return false;
-      if (format !== "All" && episode.format !== FORMAT_VALUES[format])
-        return false;
-      if (era === "Peak Era" && episode.era !== "peak") return false;
-      return true;
-    });
-  }, [searchKey, response, initialEpisodes, season, format, era]);
+    const base = searchKey
+      ? (response?.episodes ?? [])
+      : initialEpisodes.filter((episode) => {
+          if (season !== "All" && episode.season !== Number(season.slice(1)))
+            return false;
+          if (format !== "All" && episode.format !== FORMAT_VALUES[format])
+            return false;
+          if (era === "Peak Era" && episode.era !== "peak") return false;
+          return true;
+        });
+    if (!predictionsOnly) return base;
+    return base.filter((episode) =>
+      Boolean(episode.slug && getPredictionEpisodeBySlug(episode.slug)),
+    );
+  }, [
+    searchKey,
+    response,
+    initialEpisodes,
+    season,
+    format,
+    era,
+    predictionsOnly,
+  ]);
 
   const transcriptMatchCount =
     searchKey !== "" && response?.key === searchKey
@@ -129,6 +144,7 @@ export default function EpisodesExplorer({
     setSeason("All");
     setFormat("All");
     setEra("All");
+    setPredictionsOnly(false);
   };
 
   return (
@@ -176,6 +192,12 @@ export default function EpisodesExplorer({
             onClick={() => setEra(value)}
           />
         ))}
+        <span className="mx-1 text-xs text-muted">|</span>
+        <Chip
+          label="★ Prediction Episodes"
+          active={predictionsOnly}
+          onClick={() => setPredictionsOnly((current) => !current)}
+        />
       </div>
 
       {searching && (

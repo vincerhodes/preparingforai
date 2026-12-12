@@ -5,11 +5,20 @@ import {
   writeFileSync,
 } from "fs";
 import path from "path";
-import type { HostVote, Prediction, ReviewStatus, ReviewVotes, Voter } from "@/lib/types";
+import type {
+  HostVote,
+  Prediction,
+  PredictionTier,
+  ReviewStatus,
+  ReviewVotes,
+  Voter,
+} from "@/lib/types";
+import { isOfficialPrediction } from "./prediction-episodes";
 
 export type ReviewEntry = {
   votes?: ReviewVotes;
   reviewStatus: ReviewStatus;
+  tier?: PredictionTier;
   updatedAt: string;
 };
 
@@ -67,6 +76,23 @@ export function setPredictionReview(
   const entry: ReviewEntry = {
     votes: existing?.votes,
     reviewStatus,
+    ...(existing?.tier ? { tier: existing.tier } : {}),
+    updatedAt: new Date().toISOString(),
+  };
+  const updated = { ...getReviewMap(), [id]: entry };
+  writeReviewMap(updated);
+  return entry;
+}
+
+export function setPredictionTier(
+  id: string,
+  tier: PredictionTier,
+): ReviewEntry {
+  const existing = getReviewMap()[id];
+  const entry: ReviewEntry = {
+    votes: existing?.votes,
+    reviewStatus: existing?.reviewStatus ?? "pending_review",
+    tier,
     updatedAt: new Date().toISOString(),
   };
   const updated = { ...getReviewMap(), [id]: entry };
@@ -89,6 +115,7 @@ export function castPredictionVote(
   const entry: ReviewEntry = {
     votes,
     reviewStatus: computeReviewStatus(votes, existing?.reviewStatus),
+    ...(existing?.tier ? { tier: existing.tier } : {}),
     updatedAt: new Date().toISOString(),
   };
   const updated = { ...getReviewMap(), [id]: entry };
@@ -100,10 +127,12 @@ export function resolveDispute(
   id: string,
   resolution: "approved" | "rejected",
 ): ReviewEntry {
+  const existing = getReviewMap()[id];
   const v: HostVote = resolution === "approved" ? "approve" : "reject";
   const entry: ReviewEntry = {
     votes: { jimmy: v, matt: v },
     reviewStatus: resolution,
+    ...(existing?.tier ? { tier: existing.tier } : {}),
     updatedAt: new Date().toISOString(),
   };
   const updated = { ...getReviewMap(), [id]: entry };
@@ -119,8 +148,13 @@ export function applyReviewsToPredictions<T extends Prediction>(
   return predictions
     .map((prediction) => {
       const entry = reviews[prediction.id];
+      const tier: PredictionTier =
+        entry?.tier ??
+        (isOfficialPrediction(prediction) ? "official" : "casual");
       return {
         ...prediction,
+        tier,
+        featured: tier === "official",
         reviewStatus: computeReviewStatus(
           entry?.votes,
           entry?.reviewStatus ?? prediction.reviewStatus,

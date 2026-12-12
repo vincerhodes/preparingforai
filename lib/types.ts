@@ -48,7 +48,22 @@ export type PredictionStatus =
   | "unresolved";
 export type PredictionCategory = "dated" | "open-ended";
 export type PredictionConfidence = "high" | "medium" | "low";
+export type PredictionTier = "official" | "casual";
+export type PredictionEpisodeKind = "episode" | "segment" | "addon";
 export type Voter = "jimmy" | "matt";
+
+export type PredictionEpisodeSpotlight = {
+  slug: string;
+  shortTitle: string;
+  episodeTitle: string;
+  date: string;
+  season: number;
+  kind: PredictionEpisodeKind;
+  kindLabel: string;
+  segmentTitle: string;
+  timestampSec: number;
+  blurb: string;
+};
 export type HostVote = "approve" | "reject";
 export type ReviewVotes = { jimmy?: HostVote; matt?: HostVote };
 export type ReviewStatus = "approved" | "pending_review" | "disputed" | "rejected";
@@ -89,6 +104,8 @@ export type Prediction = {
   confidence?: PredictionConfidence;
   confidenceScore?: number;
   confidenceReason?: string;
+  tier?: PredictionTier;
+  featured?: boolean;
   reviewStatus?: ReviewStatus;
   reviewVotes?: ReviewVotes;
 };

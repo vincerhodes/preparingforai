@@ -11,17 +11,21 @@ import type {
   Prediction,
   PredictionCategory,
   PredictionConfidence,
+  PredictionEpisodeSpotlight,
   PredictionStatus,
+  PredictionTier,
   ReviewStatus,
   ReviewVotes,
   Voter,
 } from "@/lib/types";
+import { isOfficialPrediction } from "@/lib/prediction-episodes";
 
 type HydratedPrediction = Prediction & { livePolymarket?: LivePolymarketOdds };
 export type HydratedBenchmarkPrediction = BenchmarkPrediction & {
   livePolymarket?: LivePolymarketOdds;
 };
 
+type ScopeFilter = "official" | "all";
 type CategoryFilter = "All" | PredictionCategory;
 type HostFilter =
   | "All"
@@ -535,35 +539,64 @@ function ConfidenceBadge({
   );
 }
 
+function formatShortMonthYear(date: string): string {
+  if (!date) return "";
+  const parsed = new Date(date);
+  if (Number.isNaN(parsed.getTime())) return date;
+  return parsed.toLocaleDateString("en-GB", {
+    month: "short",
+    year: "numeric",
+  });
+}
+
 function PredictionCard({
   prediction,
   isAdmin,
+  showTierBadge,
   activeVoter,
   reviewing,
   onVote,
   onResolve,
+  onToggleTier,
 }: {
   prediction: HydratedPrediction;
   isAdmin: boolean;
+  showTierBadge: boolean;
   activeVoter: Voter;
   reviewing: boolean;
   onVote: (id: string, vote: HostVote | null) => void;
   onResolve: (id: string, resolution: "approved" | "rejected") => void;
+  onToggleTier: (id: string, nextTier: PredictionTier) => void;
 }) {
   const cardId = `pred-${prediction.id}`;
   const { flash, setFlash } = useHashFlash(cardId);
   const votes = prediction.reviewVotes ?? {};
   const myVote = votes[activeVoter];
+  const official = isOfficialPrediction(prediction);
 
   return (
     <article
       id={cardId}
       className={`rounded-lg border bg-surface p-5 transition-colors ${
-        flash ? "border-accent" : "border-border"
+        flash
+          ? "border-accent"
+          : official && showTierBadge
+            ? "border-accent/40"
+            : "border-border"
       }`}
       onAnimationEnd={() => setFlash(false)}
     >
       <div className="mb-2 flex flex-wrap items-center gap-2">
+        {(showTierBadge || isAdmin) &&
+          (official ? (
+            <span className="inline-flex items-center whitespace-nowrap rounded-full border border-accent/60 bg-accent/15 px-2.5 py-0.5 text-xs font-semibold text-accent">
+              ★ Official Prediction
+            </span>
+          ) : (
+            <span className="inline-flex items-center whitespace-nowrap rounded-full border border-border bg-background px-2.5 py-0.5 text-xs text-muted">
+              On-Air Take
+            </span>
+          ))}
         <span
           className={`inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold ${hostBadgeClass(prediction.host)}`}
         >
@@ -724,6 +757,20 @@ function PredictionCard({
               </button>
             </>
           )}
+          <button
+            type="button"
+            disabled={reviewing}
+            onClick={() =>
+              onToggleTier(prediction.id, official ? "casual" : "official")
+            }
+            className={`ml-auto rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-wait disabled:opacity-50 ${
+              official
+                ? "border-border bg-background text-muted hover:border-amber-400 hover:text-amber-400"
+                : "border-accent/60 bg-accent/10 text-accent hover:bg-accent/20"
+            }`}
+          >
+            {official ? "Move to Archive" : "★ Promote to Official"}
+          </button>
         </div>
       )}
     </article>
@@ -811,14 +858,18 @@ function BenchmarkCard({
 export default function PredictionsBoard({
   predictions: initialPredictions,
   benchmarks = [],
+  predictionEpisodes = [],
   initialIsAdmin = false,
 }: {
   predictions: HydratedPrediction[];
   benchmarks?: HydratedBenchmarkPrediction[];
+  predictionEpisodes?: PredictionEpisodeSpotlight[];
   initialIsAdmin?: boolean;
 }) {
   const [predictions, setPredictions] = useState(initialPredictions);
   const [isAdmin, setIsAdmin] = useState(initialIsAdmin);
+  const [scope, setScope] = useState<ScopeFilter>("official");
+  const [episodeFilter, setEpisodeFilter] = useState<string>("All");
   const [category, setCategory] = useState<CategoryFilter>("All");
   const [host, setHost] = useState<HostFilter>("All");
   const [status, setStatus] = useState<StatusFilter>("All");
@@ -844,6 +895,24 @@ export default function PredictionsBoard({
   });
   const feedRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    const syncScopeFromHash = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith("#pred-")) return;
+      const targetId = hash.slice("#pred-".length);
+      const target = initialPredictions.find((p) => p.id === targetId);
+      if (target && !isOfficialPrediction(target)) {
+        setScope("all");
+      }
+    };
+    const timer = window.setTimeout(syncScopeFromHash, 0);
+    window.addEventListener("hashchange", syncScopeFromHash);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", syncScopeFromHash);
+    };
+  }, [initialPredictions]);
+
   const selectVoter = (voter: Voter) => {
     setActiveVoter(voter);
     try {
@@ -868,12 +937,49 @@ export default function PredictionsBoard({
     return () => window.clearTimeout(timer);
   }, [adminError]);
 
+  const visiblePredictions = useMemo(
+    () =>
+      predictions.filter(
+        (prediction) => isAdmin || prediction.reviewStatus !== "rejected",
+      ),
+    [predictions, isAdmin],
+  );
+
+  const officialPredictions = useMemo(
+    () => visiblePredictions.filter(isOfficialPrediction),
+    [visiblePredictions],
+  );
+
+  const archiveCount = visiblePredictions.length - officialPredictions.length;
+
+  const episodeCards = useMemo(() => {
+    const activeOfficial = predictions.filter(
+      (p) => p.reviewStatus !== "rejected" && isOfficialPrediction(p),
+    );
+    return predictionEpisodes.map((ep) => {
+      const epPreds = activeOfficial.filter((p) => p.episodeSlug === ep.slug);
+      return {
+        ...ep,
+        count: epPreds.length,
+        hits: epPreds.filter((p) => p.status === "correct").length,
+        partial: epPreds.filter((p) => p.status === "partial").length,
+        misses: epPreds.filter((p) => p.status === "incorrect").length,
+        pending: epPreds.filter((p) => p.status === "pending").length,
+      };
+    });
+  }, [predictionEpisodes, predictions]);
+
+  const scopedForReview = useMemo(
+    () => (scope === "official" ? officialPredictions : visiblePredictions),
+    [scope, officialPredictions, visiblePredictions],
+  );
+
   const reviewCounts = useMemo(() => {
     let needsMyVote = 0;
     let disputed = 0;
     let approved = 0;
     let rejected = 0;
-    for (const prediction of predictions) {
+    for (const prediction of scopedForReview) {
       const status = prediction.reviewStatus ?? "pending_review";
       if (status === "approved") {
         approved += 1;
@@ -887,12 +993,19 @@ export default function PredictionsBoard({
       if (!prediction.reviewVotes?.[activeVoter]) needsMyVote += 1;
     }
     return { needsMyVote, disputed, approved, rejected };
-  }, [predictions, activeVoter]);
+  }, [scopedForReview, activeVoter]);
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
+    const scopedShowPredictions =
+      scope === "official" ? officialPredictions : visiblePredictions;
+    const isBenchmarkHost = host === BEAR_HOST || host === BULL_HOST;
     const base: Array<HydratedPrediction | HydratedBenchmarkPrediction> =
-      host === "All + Benchmarks" ? [...predictions, ...benchmarks] : predictions;
+      host === "All + Benchmarks"
+        ? [...scopedShowPredictions, ...benchmarks]
+        : isBenchmarkHost
+          ? benchmarks
+          : scopedShowPredictions;
     return base
       .filter((prediction) => {
         if (category !== "All" && prediction.category !== category) return false;
@@ -903,6 +1016,9 @@ export default function PredictionsBoard({
         if (host === BULL_HOST && prediction.host !== BULL_HOST) return false;
         if (status !== "All" && prediction.status !== status) return false;
         if ("episodeSlug" in prediction) {
+          if (episodeFilter !== "All" && prediction.episodeSlug !== episodeFilter) {
+            return false;
+          }
           const currentReview = prediction.reviewStatus ?? "pending_review";
           if (!isAdmin && currentReview === "rejected") return false;
           if (isAdmin && reviewFilter !== "All") {
@@ -931,6 +1047,8 @@ export default function PredictionsBoard({
           ) {
             return false;
           }
+        } else if (episodeFilter !== "All") {
+          return false;
         }
         if (query) {
           const fields = [
@@ -958,8 +1076,11 @@ export default function PredictionsBoard({
         return aScore - bScore;
       });
   }, [
-    predictions,
+    scope,
+    officialPredictions,
+    visiblePredictions,
     benchmarks,
+    episodeFilter,
     category,
     host,
     status,
@@ -972,6 +1093,7 @@ export default function PredictionsBoard({
   ]);
 
   const isFiltered =
+    episodeFilter !== "All" ||
     category !== "All" ||
     host !== "All" ||
     status !== "All" ||
@@ -980,6 +1102,7 @@ export default function PredictionsBoard({
     (isAdmin && confidenceFilter !== "All Confidence");
 
   const clearFilters = () => {
+    setEpisodeFilter("All");
     setCategory("All");
     setHost("All");
     setStatus("All");
@@ -989,7 +1112,12 @@ export default function PredictionsBoard({
   };
 
   const scoredPredictions = useMemo(
-    () => predictions.filter((prediction) => prediction.reviewStatus !== "rejected"),
+    () =>
+      predictions.filter(
+        (prediction) =>
+          prediction.reviewStatus !== "rejected" &&
+          isOfficialPrediction(prediction),
+      ),
     [predictions],
   );
   const jimmy = useMemo(
@@ -1166,18 +1294,74 @@ export default function PredictionsBoard({
     }
   };
 
+  const handleToggleTier = async (id: string, nextTier: PredictionTier) => {
+    const previous = predictions.find((prediction) => prediction.id === id);
+    setAdminError("");
+    setReviewingIds((current) => new Set(current).add(id));
+    applyVoteLocally(id, (prediction) => ({
+      ...prediction,
+      tier: nextTier,
+      featured: nextTier === "official",
+    }));
+    try {
+      const response = await fetch("/api/predictions/review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, tier: nextTier }),
+      });
+      if (!response.ok) {
+        throw new Error(await responseError(response, "Could not update prediction tier"));
+      }
+    } catch (error) {
+      if (previous) {
+        setPredictions((current) =>
+          current.map((prediction) =>
+            prediction.id === id ? previous : prediction,
+          ),
+        );
+      }
+      setAdminError(
+        `${error instanceof Error ? error.message : "Could not update prediction tier"}. The change was reverted.`,
+      );
+    } finally {
+      setReviewingIds((current) => {
+        const updated = new Set(current);
+        updated.delete(id);
+        return updated;
+      });
+    }
+  };
+
   const toggleHost = (value: HostFilter) => {
     setHost((prev) => (prev === value ? "All" : value));
   };
 
   const toggleBenchmark = (value: "Ed Zitron" | "Sam Altman") => {
+    setEpisodeFilter("All");
     setHost((prev) => (prev === value ? "All" : value));
     requestAnimationFrame(() => {
       feedRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   };
 
-  const totalCount = predictions.length + benchmarks.length;
+  const toggleEpisodeSpotlight = (slug: string) => {
+    if (host === BEAR_HOST || host === BULL_HOST) {
+      setHost("All");
+    }
+    setEpisodeFilter((prev) => (prev === slug ? "All" : slug));
+    requestAnimationFrame(() => {
+      feedRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
+
+  const activeScopeTotal =
+    scope === "official" ? officialPredictions.length : visiblePredictions.length;
+  const totalCount =
+    host === "All + Benchmarks"
+      ? activeScopeTotal + benchmarks.length
+      : host === BEAR_HOST || host === BULL_HOST
+        ? benchmarks.length
+        : activeScopeTotal;
 
   return (
     <SearchContext.Provider value={{ setSearch }}>
@@ -1195,6 +1379,14 @@ export default function PredictionsBoard({
         </button>
       </div>
       <div className="rounded-xl border border-border bg-surface p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+            Official Predictions Scoreboard · {scoredPredictions.length} on-the-record calls
+          </p>
+          <p className="text-xs text-muted">
+            Excludes {archiveCount} casual on-air takes
+          </p>
+        </div>
         <div className="grid items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
           <button
             type="button"
@@ -1275,6 +1467,151 @@ export default function PredictionsBoard({
             </div>
           </div>
         )}
+      </div>
+
+      {episodeCards.length > 0 && (
+        <section
+          aria-labelledby="prediction-episodes-heading"
+          className="mt-6 rounded-xl border border-border bg-surface p-5"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h2
+                id="prediction-episodes-heading"
+                className="text-base font-bold text-foreground"
+              >
+                Prediction Episodes &amp; Segments
+              </h2>
+              <p className="mt-0.5 text-xs text-muted">
+                The {episodeCards.length} episodes where Jimmy &amp; Matt made formal
+                on-the-record predictions. Click a card to filter, or jump
+                straight to the timestamped segment.
+              </p>
+            </div>
+            {episodeFilter !== "All" && (
+              <button
+                type="button"
+                onClick={() => setEpisodeFilter("All")}
+                className="rounded-full border border-accent/60 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent transition-colors hover:bg-accent/20"
+              >
+                Show all prediction episodes
+              </button>
+            )}
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {episodeCards.map((ep) => {
+              const selected = episodeFilter === ep.slug;
+              return (
+                <div
+                  key={ep.slug}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={selected}
+                  onClick={() => toggleEpisodeSpotlight(ep.slug)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      toggleEpisodeSpotlight(ep.slug);
+                    }
+                  }}
+                  className={`flex cursor-pointer flex-col justify-between rounded-lg border p-3.5 text-left transition-colors ${
+                    selected
+                      ? "border-accent bg-accent/10 ring-1 ring-accent"
+                      : "border-border bg-background/60 hover:border-accent/60"
+                  }`}
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 text-[0.7rem]">
+                      <span
+                        className={`rounded-full border px-2 py-0.5 font-semibold ${
+                          ep.kind === "episode"
+                            ? "border-accent/60 bg-accent/10 text-accent"
+                            : ep.kind === "segment"
+                              ? "border-sky-400/60 bg-sky-400/10 text-sky-400"
+                              : "border-border text-muted"
+                        }`}
+                      >
+                        {ep.kindLabel}
+                      </span>
+                      <span className="text-muted">
+                        S{ep.season} · {formatShortMonthYear(ep.date)}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 text-sm font-bold text-foreground">
+                      {ep.shortTitle}
+                    </h3>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">
+                      {ep.blurb}
+                    </p>
+                  </div>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2.5 text-xs">
+                    <span className="font-semibold text-foreground">
+                      {ep.count} {ep.count === 1 ? "call" : "calls"}
+                      {ep.hits + ep.misses + ep.partial > 0 && (
+                        <span className="ml-1.5 font-normal text-muted">
+                          ({ep.hits}✓{ep.partial ? ` ${ep.partial}~` : ""}
+                          {ep.misses ? ` ${ep.misses}✕` : ""})
+                        </span>
+                      )}
+                    </span>
+                    <Link
+                      href={`/episodes/${ep.slug}#t=${ep.timestampSec}`}
+                      onClick={(event) => event.stopPropagation()}
+                      className="font-medium text-sky-400 hover:text-accent"
+                    >
+                      {ep.timestampSec > 0
+                        ? `Segment [${formatTimestamp(ep.timestampSec)}] ↗`
+                        : "Open episode ↗"}
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface/60 p-2">
+        <div
+          role="tablist"
+          aria-label="Prediction scope"
+          className="flex flex-wrap items-center gap-2"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={scope === "official"}
+            onClick={() => {
+              setScope("official");
+              if (host === "Guests") setHost("All");
+            }}
+            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+              scope === "official"
+                ? "bg-accent text-background"
+                : "text-muted hover:text-foreground"
+            }`}
+          >
+            ★ Official Predictions ({officialPredictions.length})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={scope === "all"}
+            onClick={() => setScope("all")}
+            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+              scope === "all"
+                ? "bg-accent text-background"
+                : "text-muted hover:text-foreground"
+            }`}
+          >
+            All On-Air Takes Archive ({visiblePredictions.length})
+          </button>
+        </div>
+        <span className="px-2 text-xs text-muted">
+          {scope === "official"
+            ? "Showing formal calls from prediction episodes & segments"
+            : `Includes ${archiveCount} casual transcript remarks alongside official calls`}
+        </span>
       </div>
 
       {isAdmin && (
@@ -1369,9 +1706,11 @@ export default function PredictionsBoard({
           <Chip active={host === "Matt"} onClick={() => setHost("Matt")}>
             Matt
           </Chip>
-          <Chip active={host === "Guests"} onClick={() => setHost("Guests")}>
-            Guests
-          </Chip>
+          {scope === "all" && (
+            <Chip active={host === "Guests"} onClick={() => setHost("Guests")}>
+              Guests
+            </Chip>
+          )}
           {benchmarks.length > 0 && (
             <>
               <span className="mx-1 text-xs text-muted">|</span>
@@ -1463,10 +1802,12 @@ export default function PredictionsBoard({
                 key={prediction.id}
                 prediction={prediction}
                 isAdmin={isAdmin}
+                showTierBadge={scope === "all"}
                 activeVoter={activeVoter}
                 reviewing={reviewingIds.has(prediction.id)}
                 onVote={handleVote}
                 onResolve={handleResolve}
+                onToggleTier={handleToggleTier}
               />
             ) : (
               <BenchmarkCard key={prediction.id} prediction={prediction} />

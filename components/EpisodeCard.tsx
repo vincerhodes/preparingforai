@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { TranscriptSnippetMatch } from "@/lib/types";
+import { getPredictionEpisodeBySlug } from "@/lib/prediction-episodes";
 
 export type EpisodeCardEpisode = {
   id?: string;
@@ -105,6 +106,9 @@ export default function EpisodeCard({
 }: EpisodeCardProps) {
   const snippet = episode.matchedSnippet;
   const summary = episode.summary ?? episode.description;
+  const predictionSpotlight = episode.slug
+    ? getPredictionEpisodeBySlug(episode.slug)
+    : undefined;
 
   const title = (
     <h3 className="text-lg font-semibold tracking-tight text-foreground">
@@ -142,6 +146,11 @@ export default function EpisodeCard({
         )}
         {episode.era === "peak" && (
           <Badge className="border-pink-400/60 text-pink-400">Peak Era</Badge>
+        )}
+        {predictionSpotlight && (
+          <Badge className="border-accent/60 bg-accent/10 text-accent">
+            ★ {predictionSpotlight.kindLabel}
+          </Badge>
         )}
         {episode.date && (
           <time dateTime={episode.date}>{formatDate(episode.date)}</time>

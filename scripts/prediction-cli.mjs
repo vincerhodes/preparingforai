@@ -67,14 +67,16 @@ async function loadPredictions() {
   return Array.isArray(value) ? value : (value.predictions ?? []);
 }
 
-async function due() {
+async function due(args = []) {
+  const officialOnly = args.includes("--official-only");
   const today = localToday();
   const predictions = (await loadPredictions())
     .filter(
       (prediction) =>
         prediction.status === "pending" &&
         prediction.targetDate &&
-        prediction.targetDate <= today,
+        prediction.targetDate <= today &&
+        (!officialOnly || prediction.tier === "official" || prediction.featured === true),
     )
     .sort(
       (a, b) =>
@@ -88,8 +90,12 @@ async function due() {
     return;
   }
   for (const prediction of predictions) {
+    const badge =
+      prediction.tier === "official" || prediction.featured === true
+        ? "[OFFICIAL]"
+        : "[casual]";
     console.log(
-      `${prediction.id}\t${prediction.targetDate}\t${prediction.episodeSlug}\t${prediction.host}\t${prediction.claim}`,
+      `${badge}\t${prediction.id}\t${prediction.targetDate}\t${prediction.episodeSlug}\t${prediction.host}\t${prediction.claim}`,
     );
   }
 }
@@ -124,6 +130,7 @@ async function add(args) {
     throw new Error(`Prediction already exists: ${id}`);
   }
 
+  const tier = flags.tier === "casual" ? "casual" : "official";
   const topics = (flags.topics ?? "")
     .split(",")
     .map((topic) => topic.trim())
@@ -141,6 +148,8 @@ async function add(args) {
     ...(targetDate ? { targetDate } : {}),
     timeframeLabel: required(flags, "timeframe"),
     status: "pending",
+    tier,
+    featured: tier === "official",
     topics,
   });
   await writeJson(PREDICTIONS_FILE, predictions);
@@ -149,8 +158,8 @@ async function add(args) {
 
 async function main() {
   const [command, ...args] = process.argv.slice(2);
-  if (command === "due" && args.length === 0) {
-    await due();
+  if (command === "due") {
+    await due(args);
     return;
   }
   if (command === "add") {

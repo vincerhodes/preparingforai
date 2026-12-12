@@ -20,7 +20,9 @@
     "confidence": "high",
     "confidenceScore": 85,
     "confidenceReason": "Jimmy's own staged-transition forecast: autonomous drones and self-driving cars in 10–15 years.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s4-2026-10-26-cybersecurity-chernobyl-how-ai-broke-php-w",
@@ -40,7 +42,9 @@
     "confidence": "medium",
     "confidenceScore": 65,
     "confidenceReason": "Jimmy heavily hedges the Mercury diffusion-model take: 'most likely thing... if anything at all'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s4-2026-10-26-cybersecurity-chernobyl-how-ai-broke-php-w",
@@ -61,7 +65,9 @@
     "confidence": "high",
     "confidenceScore": 82,
     "confidenceReason": "Matt directly tells listeners a cyber outage will hit them within a year or two.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s4-2026-10-26-cybersecurity-chernobyl-how-ai-broke-php-w",
@@ -82,7 +88,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy commits to a 12-month hack window and acts on it: 'yeah, I'm gonna stock up on water.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s4-2026-09-26-season-4-opener-ai-doom-and-the-us-v-china",
@@ -110,7 +118,9 @@
     "confidence": "high",
     "confidenceScore": 82,
     "confidenceReason": "Jimmy reaffirms his own earlier call that only one of OpenAI/Anthropic survives long term.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s4-2026-09-26-season-4-opener-ai-doom-and-the-us-v-china",
@@ -139,7 +149,9 @@
     "confidence": "medium",
     "confidenceScore": 72,
     "confidenceReason": "Jimmy's AGI end-2026/mid-2027 call is explicitly conditional on 'if there isn't a slowdown'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s4-2026-09-26-season-4-opener-ai-doom-and-the-us-v-china",
@@ -159,7 +171,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Conditional optimism: 'if AI is benign' lots of diseases get cured quickly.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s4-2026-09-26-season-4-opener-ai-doom-and-the-us-v-china",
@@ -181,7 +195,9 @@
     "confidence": "medium",
     "confidenceScore": 72,
     "confidenceReason": "Matt's own 6–18-month scenario but co-written with Quen and hedged on numbers.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s4-2026-09-26-season-4-opener-ai-doom-and-the-us-v-china",
@@ -203,7 +219,34 @@
     "confidence": "medium",
     "confidenceScore": 65,
     "confidenceReason": "Continuation of Matt's constructed Quen scenario; hypothetical 'same timeline' framing.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
+  },
+  {
+    "episodeSlug": "s4-2026-09-26-season-4-opener-ai-doom-and-the-us-v-china",
+    "episodeTitle": "SEASON 4 OPENER: AI Doom and the US v China race",
+    "episodeDate": "2026-09-26T11:00:00.000Z",
+    "id": "s4-2026-09-26-season-4-opener-ai-doom-and-the-us-v-china-4270-within-6-18-months-an-agent-swarm-introduces-a-v",
+    "timestampSec": 4270,
+    "host": "Matt",
+    "claim": "Within 6–18 months, an agent swarm introduces a vulnerability into a widely used open-source library that propagates across thousands of systems before discovery, leaving only partial fixes possible.",
+    "quote": "Same time an agent swarm introduces a vulnerability into a widely used open source library. This propagates across thousands of systems before people discover it. They patch it, but they can't audit all the code in the background. And so it's just a partial fix.",
+    "category": "dated",
+    "targetDate": "2028-03-26",
+    "timeframeLabel": "Within 6–18 months (by ~Mar 2028)",
+    "status": "pending",
+    "topics": [
+      "cybersecurity",
+      "open-source",
+      "agents"
+    ],
+    "confidence": "high",
+    "confidenceScore": 86,
+    "confidenceReason": "Part of Matt's written-down 6–18 month predictions during the Season 4 Opener \"Our Predictions For 18 Months\" segment.",
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s4-2026-09-26-season-4-opener-ai-doom-and-the-us-v-china",
@@ -225,7 +268,33 @@
     "confidence": "medium",
     "confidenceScore": 65,
     "confidenceReason": "Same constructed scenario; speculative 'stage two' ghost-GDP narrative.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
+  },
+  {
+    "episodeSlug": "s4-2026-09-26-season-4-opener-ai-doom-and-the-us-v-china",
+    "episodeTitle": "SEASON 4 OPENER: AI Doom and the US v China race",
+    "episodeDate": "2026-09-26T11:00:00.000Z",
+    "id": "s4-2026-09-26-season-4-opener-ai-doom-and-the-us-v-china-4424-the-open-internet-effectively-dies-replaced-by-c",
+    "timestampSec": 4424,
+    "host": "Matt",
+    "claim": "The open internet effectively dies — replaced by closed intranets and heavy multi-factor human verification to escape AI slop and cyberattacks, pushing wealth back into the physical domain.",
+    "quote": "The open internet has gone. Not that the internet doesn't exist, but like to get into anything useful on there... you end up with like multiple factors of authentication, you're having to prove yourself... moving things into the physical domain more because people with money and resources are scared that cybersecurity is just gonna be draining a bank account.",
+    "category": "open-ended",
+    "timeframeLabel": "Open-Ended",
+    "status": "pending",
+    "topics": [
+      "internet",
+      "cybersecurity",
+      "ai-slop"
+    ],
+    "confidence": "high",
+    "confidenceScore": 85,
+    "confidenceReason": "Part of Matt's written-down predictions at the close of the Season 4 Opener \"Our Predictions For 18 Months\" segment.",
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s3-2026-09-07-gpt-6-astra-agentic-browsers-agi-by-christ",
@@ -247,7 +316,9 @@
     "confidence": "medium",
     "confidenceScore": 55,
     "confidenceReason": "Jimmy poses it as a question: 'in a year's time, are you gonna have triple A level games?'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-09-07-gpt-6-astra-agentic-browsers-agi-by-christ",
@@ -276,7 +347,9 @@
     "confidence": "high",
     "confidenceScore": 82,
     "confidenceReason": "Jimmy flatly: the bubble's 'gonna pop in the next year or so', pensions dragged in.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s3-2026-09-07-gpt-6-astra-agentic-browsers-agi-by-christ",
@@ -305,7 +378,9 @@
     "confidence": "high",
     "confidenceScore": 90,
     "confidenceReason": "Jimmy commits outright when pressed: 'I am gonna say yes' to AGI by Christmas.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s3-2026-09-07-gpt-6-astra-agentic-browsers-agi-by-christ",
@@ -327,7 +402,9 @@
     "confidence": "high",
     "confidenceScore": 88,
     "confidenceReason": "Jimmy escalates unprompted: 'bolder prediction... I'm gonna say ASI in 2027.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s3-2026-09-07-gpt-6-astra-agentic-browsers-agi-by-christ",
@@ -349,7 +426,9 @@
     "confidence": "high",
     "confidenceScore": 84,
     "confidenceReason": "Matt's crisp call: 'by 2028 at the latest you're at some version you can pass off as AGI.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s3-2026-08-06-the-great-critical-thinking-crisis-how-to",
@@ -370,7 +449,9 @@
     "confidence": "low",
     "confidenceScore": 42,
     "confidenceReason": "Prescriptive rant ('I would probably ban phones'), a policy wish rather than a prediction.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-08-06-the-great-critical-thinking-crisis-how-to",
@@ -391,7 +472,9 @@
     "confidence": "medium",
     "confidenceScore": 78,
     "confidenceReason": "Explicit 'I predict we're going to try to protect children's brains' — genuine but vague personal call.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-08-06-the-great-critical-thinking-crisis-how-to",
@@ -412,7 +495,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Matt merely agrees with Jimmy: 'I think we're heading in that direction.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-06-26-the-great-ai-backlash-have-we-reached-the",
@@ -435,7 +520,9 @@
     "confidence": "medium",
     "confidenceScore": 70,
     "confidenceReason": "Hedged but dated: 'I wouldn't be surprised if by the end of 2027' mass youth protests.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s3-2026-06-26-the-great-ai-backlash-have-we-reached-the",
@@ -457,7 +544,9 @@
     "confidence": "high",
     "confidenceScore": 82,
     "confidenceReason": "Matt commits: big protests land in 2027, 'Iraq war scale', across multiple countries.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s3-2026-06-26-the-great-ai-backlash-have-we-reached-the",
@@ -480,7 +569,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt's own forecast: AI the number-one electoral issue by end of 2027.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s3-2026-06-26-the-great-ai-backlash-have-we-reached-the",
@@ -503,7 +594,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt's self-labeled 'third prediction': European make-work schemes by end of 2027.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s3-2026-06-26-the-great-ai-backlash-have-we-reached-the",
@@ -532,7 +625,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy's self-labeled prediction of the AI bubble popping end-2026 to mid-2027.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s3-2026-06-26-fable-ban-conspiracies-data-centres-in-spa",
@@ -553,7 +648,9 @@
     "confidence": "medium",
     "confidenceScore": 55,
     "confidenceReason": "Very hedged musing: 'Maybe. Um I can see it happening' on consumer pushback.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-06-26-fable-ban-conspiracies-data-centres-in-spa",
@@ -575,7 +672,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Jimmy believes in an AI non-proliferation treaty but only after a massive disaster; speculative.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-06-26-fable-ban-conspiracies-data-centres-in-spa",
@@ -597,7 +696,9 @@
     "confidence": "low",
     "confidenceScore": 40,
     "confidenceReason": "Present-tense analysis of China's current strategy ('they're trying to be just slightly behind'), not a forecast.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-06-26-fable-ban-conspiracies-data-centres-in-spa",
@@ -619,7 +720,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Jimmy: 'I can see this actually being a really big deal in the next few years' — hedged but real.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-06-26-fable-ban-conspiracies-data-centres-in-spa",
@@ -640,7 +743,9 @@
     "confidence": "medium",
     "confidenceScore": 50,
     "confidenceReason": "Rhetorical 'surely that's got to come next' about token governance; vague musing.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-05-26-the-great-china-reckoning-why-chinese-ai-m",
@@ -662,7 +767,9 @@
     "confidence": "medium",
     "confidenceScore": 70,
     "confidenceReason": "Clear directional call from Matt: 'the robots will be coming from China, not from the US.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-05-26-the-great-china-reckoning-why-chinese-ai-m",
@@ -683,7 +790,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Matt: 'the day is coming' free accounts end — genuine, hedged with 'I don't know'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-05-26-the-great-china-reckoning-why-chinese-ai-m",
@@ -713,7 +822,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy firm: 'it's a bubble... that's gonna end. AI is going to become a lot more expensive.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-04-22-inflection-point-claude-mythos-cybersecuri",
@@ -736,7 +847,9 @@
     "confidence": "high",
     "confidenceScore": 82,
     "confidenceReason": "Matt: 'work on the assumption in the next year, year and a half, it's probably gonna happen.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-04-22-inflection-point-claude-mythos-cybersecuri",
@@ -762,7 +875,9 @@
     "confidence": "high",
     "confidenceScore": 85,
     "confidenceReason": "Jimmy: 'I guarantee you, once they've had their IPO... forget about it' on Anthropic safety.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-04-22-inflection-point-claude-mythos-cybersecuri",
@@ -788,7 +903,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt's actionable dated call: electronics prices up within six months, 'do it now'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-04-22-inflection-point-claude-mythos-cybersecuri",
@@ -817,7 +934,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Mix of current observation and forecast on Chinese model pricing and developing-world embedding.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-03-29-the-lizard-person-claude-mania-self-traini",
@@ -843,7 +962,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy's bold own call: agent payment/permission infrastructure 'solved' within six months.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-03-29-the-lizard-person-claude-mania-self-traini",
@@ -865,7 +986,9 @@
     "confidence": "medium",
     "confidenceScore": 48,
     "confidenceReason": "Vague speculation: 'at some point, presumably we will be on the... on ramp to the singularity.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-03-29-the-lizard-person-claude-mania-self-traini",
@@ -887,7 +1010,9 @@
     "confidence": "medium",
     "confidenceScore": 50,
     "confidenceReason": "Matt labels OpenClaw backlash a 'watershed moment for China' — a current-state read, not a forecast.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-02-28-the-great-agentic-awakening-why-openclaw-m",
@@ -909,7 +1034,9 @@
     "confidence": "medium",
     "confidenceScore": 70,
     "confidenceReason": "Jimmy: OpenClaw 'not gonna be the last of these kinds of things' — genuine directional view.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-02-28-the-great-agentic-awakening-why-openclaw-m",
@@ -932,7 +1059,9 @@
     "confidence": "high",
     "confidenceScore": 85,
     "confidenceReason": "Jimmy bets: 'I guarantee within the year... all of the major providers' ship agentic apps.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-02-28-the-great-agentic-awakening-why-openclaw-m",
@@ -954,7 +1083,9 @@
     "confidence": "medium",
     "confidenceScore": 70,
     "confidenceReason": "Matt's conditional thesis: after a big incident, walled-garden agents beat DIY open agents.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-02-02-moltbot-moltbook-llm-s-with-legs-ads-in-gp",
@@ -980,7 +1111,9 @@
     "confidence": "low",
     "confidenceScore": 25,
     "confidenceReason": "Matt explicitly relays 'the prediction, I don't know who in the industry has predicted this' — third-party.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-02-02-moltbot-moltbook-llm-s-with-legs-ads-in-gp",
@@ -1002,7 +1135,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Genuine but dateless: 'there'll be news stories at some point about all this.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-02-02-moltbot-moltbook-llm-s-with-legs-ads-in-gp",
@@ -1025,7 +1160,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Matt stands by his 2026 rioting call but leans on Tony Robbins' 5%-unemployment claim.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-02-02-moltbot-moltbook-llm-s-with-legs-ads-in-gp",
@@ -1048,7 +1185,9 @@
     "confidence": "medium",
     "confidenceScore": 70,
     "confidenceReason": "Matt's hypothetical-but-own 'reasonable best case': 15% of jobs gone in five years.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-01-12-the-great-social-media-reckoning-ai-is-fur",
@@ -1070,7 +1209,9 @@
     "confidence": "medium",
     "confidenceScore": 65,
     "confidenceReason": "Matt answers directly: 'Yes, I think so' — society will recoil from kid social media like smoking.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-01-12-the-great-social-media-reckoning-ai-is-fur",
@@ -1092,7 +1233,9 @@
     "confidence": "medium",
     "confidenceScore": 50,
     "confidenceReason": "Current-state capability assessment: 'either possible now or we're very close' for avatar scams.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2026-01-12-the-great-social-media-reckoning-ai-is-fur",
@@ -1114,7 +1257,9 @@
     "confidence": "low",
     "confidenceScore": 38,
     "confidenceReason": "Prescriptive 'the regulation is you tweak the algorithm' — a policy proposal, not a prediction.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-12-23-the-christmas-roast-an-antagonistic-ai-roa",
@@ -1136,7 +1281,9 @@
     "confidence": "medium",
     "confidenceScore": 55,
     "confidenceReason": "Conditional philosophical stance ('if we can generate a full universe simulation...'), no forecast staked.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-12-23-the-christmas-roast-an-antagonistic-ai-roa",
@@ -1158,7 +1305,9 @@
     "confidence": "medium",
     "confidenceScore": 70,
     "confidenceReason": "Matt genuinely expects a catastrophic AI-caused disaster and hopes it lands sooner; no date.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-12-23-the-christmas-roast-an-antagonistic-ai-roa",
@@ -1181,7 +1330,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Real dated call (crash 2026) but self-aware hedge: 'if not 2026, we'll just say 2027.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-12-17-nano-banana-new-models-galore-why-china-mi",
@@ -1203,7 +1354,9 @@
     "confidence": "low",
     "confidenceScore": 40,
     "confidenceReason": "Present-tense verdict on OpenAI ('They've lost the AI race'), not a future prediction.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-12-17-nano-banana-new-models-galore-why-china-mi",
@@ -1232,7 +1385,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Matt: bubble bursting 'just feels like it's just inevitable' unless AGI arrives in six months.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-12-17-nano-banana-new-models-galore-why-china-mi",
@@ -1258,7 +1413,9 @@
     "confidence": "high",
     "confidenceScore": 85,
     "confidenceReason": "Jimmy's crisp bet: 'in the next year for sure, possibly in the next six months.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-12-17-nano-banana-new-models-galore-why-china-mi",
@@ -1281,7 +1438,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy: human driving like smoking 'within like 50 years' — genuine but far-out and self-hedged.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-11-30-the-great-coding-revolution-how-anyone-can",
@@ -1303,7 +1462,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Jimmy recalling his own vague 'at some point' prediction that individual apps go away.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-11-30-the-great-coding-revolution-how-anyone-can",
@@ -1325,7 +1486,9 @@
     "confidence": "medium",
     "confidenceScore": 52,
     "confidenceReason": "Heavily conditional: 'there's a lot of ifs... probably a couple of years away. But if that does happen.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-11-30-the-great-coding-revolution-how-anyone-can",
@@ -1347,7 +1510,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy: agentic workplace AIs are 'gonna be a real feature very, very soon.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-11-16-agentic-risks-ai-assisting-suicides-karpat",
@@ -1369,7 +1534,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Matt strongly co-signs Jimmy's earlier home-robot prediction ('definitely') — an echo, not his own stake.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-11-16-agentic-risks-ai-assisting-suicides-karpat",
@@ -1391,7 +1558,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Matt's own hype-panic-dial-back cycle forecast for agentic AI; no timeframe attached.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-11-16-agentic-risks-ai-assisting-suicides-karpat",
@@ -1413,7 +1582,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy firm and grounded: jailbreaks/prompt injection 'not something they will get rid of.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-11-16-agentic-risks-ai-assisting-suicides-karpat",
@@ -1435,7 +1606,9 @@
     "confidence": "medium",
     "confidenceScore": 65,
     "confidenceReason": "Matt: 'very soon we're gonna have high street banks again' — genuine but vague on timing.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-10-30-the-great-health-awakening-how-ai-is-both",
@@ -1457,7 +1630,9 @@
     "confidence": "medium",
     "confidenceScore": 50,
     "confidenceReason": "Ongoing-trend observation: doctors accepting AI as a tool 'is happening' now.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-10-30-the-great-health-awakening-how-ai-is-both",
@@ -1479,7 +1654,9 @@
     "confidence": "low",
     "confidenceScore": 38,
     "confidenceReason": "A wish, not a forecast: 'it would be great to see an approved health AI model.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-10-30-the-great-health-awakening-how-ai-is-both",
@@ -1501,7 +1678,9 @@
     "confidence": "medium",
     "confidenceScore": 55,
     "confidenceReason": "Generic 'in the future' personalized-medicine gains — vague consensus view from Matt.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-10-11-sora-slop-claude-on-the-rise-the-llm-wall",
@@ -1527,7 +1706,9 @@
     "confidence": "high",
     "confidenceScore": 82,
     "confidenceReason": "Jimmy's dated call-out: 'within a year' no believable online video remains.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-10-11-sora-slop-claude-on-the-rise-the-llm-wall",
@@ -1549,7 +1730,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Conditional inference rather than stake: autonomy spreading 'it's not that big a leap.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-10-11-sora-slop-claude-on-the-rise-the-llm-wall",
@@ -1571,7 +1754,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Vague reprise of his own view: 'there'll come a point' apps become unnecessary.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-10-11-sora-slop-claude-on-the-rise-the-llm-wall",
@@ -1593,7 +1778,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Matt phrases the risk thesis as a question: 'that seems risky, right?'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-09-17-the-great-economic-illusion-where-are-we-h",
@@ -1615,7 +1802,9 @@
     "confidence": "medium",
     "confidenceScore": 55,
     "confidenceReason": "Hedged with 'potential' and 'if we ever get to AGI' — Jimmy's inequality optimism.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-09-17-the-great-economic-illusion-where-are-we-h",
@@ -1637,7 +1826,9 @@
     "confidence": "medium",
     "confidenceScore": 75,
     "confidenceReason": "Jimmy answers Matt's direct question firmly: social collapse, not economic collapse.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-09-17-the-great-economic-illusion-where-are-we-h",
@@ -1659,7 +1850,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy firm: the fiat currency system 'will get replaced by something else.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s3-2025-09-17-the-great-economic-illusion-where-are-we-h",
@@ -1681,7 +1874,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Conditional chain: if inequality keeps growing, mass unrest and revolution follow.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-08-28-gpt-5-how-the-most-hyped-model-of-all-time",
@@ -1703,7 +1898,9 @@
     "confidence": "low",
     "confidenceScore": 32,
     "confidenceReason": "Retro-dicting GPT-5's launch motives — explaining a past event, not forecasting.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-08-28-gpt-5-how-the-most-hyped-model-of-all-time",
@@ -1728,7 +1925,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Matt: a better model 'will be better in two months time, probably' — quick, specific-ish call.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-07-16-prophet-profits-losses-jimmy-and-matt-revi",
@@ -1754,7 +1953,36 @@
     "confidence": "high",
     "confidenceScore": 85,
     "confidenceReason": "Jimmy: 'I absolutely think that by the end of 2025' agentic coders run unsupervised 1–2 hours.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
+  },
+  {
+    "episodeSlug": "s2-2025-07-16-prophet-profits-losses-jimmy-and-matt-revi",
+    "host": "Jimmy",
+    "claim": "By the end of 2025 we will see the first completely AI-generated full-length advert.",
+    "quote": "And I don't know whether it'll be by a, I don't know like a, a mainstream company, I genuinely think that by the end of 2025 and this is a new prediction that we will see the first completely ai generated advert.",
+    "timestampSec": 1714,
+    "category": "dated",
+    "targetDate": "2025-12-31",
+    "timeframeLabel": "By end of 2025",
+    "status": "correct",
+    "topics": [
+      "ai video",
+      "advertising"
+    ],
+    "id": "s2-2025-07-16-prophet-profits-losses-jimmy-and-matt-revi-1714-by-the-end-of-2025-we-will-see-the-first-complet",
+    "episodeTitle": "PROPHET PROFITS LOSSES: Jimmy and Matt revisit their summer 2024 AI Predictions",
+    "episodeDate": "2025-07-16T14:00:00.000Z",
+    "outcomeSummary": "Kalshi aired a 100% AI-generated full-length TV commercial during the 2025 NBA Finals (made with Google Veo 3 for ~$2,000), and Coca-Cola ran fully AI-generated holiday broadcast spots.",
+    "evidenceUrl": "https://www.marketingdive.com",
+    "verifiedAt": "2026-11-22",
+    "confidence": "high",
+    "confidenceScore": 84,
+    "confidenceReason": "Jimmy's self-labeled 'new prediction': first fully AI-generated advert by end of 2025.",
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s2-2025-07-16-prophet-profits-losses-jimmy-and-matt-revi",
@@ -1777,7 +2005,9 @@
     "confidence": "high",
     "confidenceScore": 82,
     "confidenceReason": "Jimmy unapologetically stands by 'massive societal upheaval' from AI jobs loss by end 2026.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-07-16-prophet-profits-losses-jimmy-and-matt-revi",
@@ -1799,7 +2029,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy firm: AI 'gonna take all the white collar jobs' — explicitly long-run but committed.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-07-16-prophet-profits-losses-jimmy-and-matt-revi",
@@ -1822,7 +2054,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt reaffirms his protests-then-policy-by-2026 call: 'just a matter of timing... has to happen.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-07-16-prophet-profits-losses-jimmy-and-matt-revi",
@@ -1847,7 +2081,9 @@
     "confidence": "high",
     "confidenceScore": 82,
     "confidenceReason": "Jimmy's specific dated call: home robots advertised as buyable products by mid-2026.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s2-2025-07-16-prophet-profits-losses-jimmy-and-matt-revi",
@@ -1873,32 +2109,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt's self-labeled prediction: Apple signs a frontier-model deal by next summer.",
-    "reviewStatus": "pending_review"
-  },
-  {
-    "episodeSlug": "s2-2025-06-29-conflict-fakes-lovers-tiff-ai-impact-on-th",
-    "host": "Jimmy",
-    "claim": "By the end of 2025 we will see the first completely AI-generated full-length advert.",
-    "quote": "And I don't know whether it'll be by a, I don't know like a, a mainstream company, I genuinely think that by the end of 2025 and this is a new prediction that we will see the first completely ai generated advert.",
-    "timestampSec": 1714,
-    "category": "dated",
-    "targetDate": "2025-12-31",
-    "timeframeLabel": "By end of 2025",
-    "status": "correct",
-    "topics": [
-      "ai video",
-      "advertising"
-    ],
-    "id": "s2-2025-06-29-conflict-fakes-lovers-tiff-ai-impact-on-th-1714-by-the-end-of-2025-we-will-see-the-first-complet",
-    "episodeTitle": "CONFLICT FAKES, LOVERS TIFF & AI IMPACT ON THE BRAIN: Jimmy & Matt debate their favourite AI stories from June 2025",
-    "episodeDate": "2025-06-29T05:00:00.000Z",
-    "outcomeSummary": "Kalshi aired a 100% AI-generated full-length TV commercial during the 2025 NBA Finals (made with Google Veo 3 for ~$2,000), and Coca-Cola ran fully AI-generated holiday broadcast spots.",
-    "evidenceUrl": "https://www.marketingdive.com",
-    "verifiedAt": "2026-11-22",
-    "confidence": "high",
-    "confidenceScore": 84,
-    "confidenceReason": "Jimmy's self-labeled 'new prediction': first fully AI-generated advert by end of 2025.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s2-2025-06-29-conflict-fakes-lovers-tiff-ai-impact-on-th",
@@ -1920,7 +2133,9 @@
     "confidence": "medium",
     "confidenceScore": 50,
     "confidenceReason": "Matt muses with heavy hedging ('maybe', 'I don't know') on the Midjourney lawsuit setting precedent.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-06-29-conflict-fakes-lovers-tiff-ai-impact-on-th",
@@ -1942,7 +2157,9 @@
     "confidence": "low",
     "confidenceScore": 20,
     "confidenceReason": "Jimmy reads out Sam Altman's singularity claims and calls them 'a load of waffle' — pure quotation.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-06-17-founders-fairy-tales-why-ai-won-t-make-us",
@@ -1964,7 +2181,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt's structural forecast: an 'inevitable' 0.1%-trillionaire class with a higher floor below.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-06-17-founders-fairy-tales-why-ai-won-t-make-us",
@@ -1986,7 +2205,9 @@
     "confidence": "medium",
     "confidenceScore": 50,
     "confidenceReason": "Matt relays an unnamed Trump adviser's tax-AI-employment idea as his own hope — secondhand source.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-06-17-founders-fairy-tales-why-ai-won-t-make-us",
@@ -2008,7 +2229,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Conditional 'if you don't... it goes the way of revolution', immediately softened to 'might be.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-06-17-founders-fairy-tales-why-ai-won-t-make-us",
@@ -2031,7 +2254,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Matt reaffirms his since-episode-one riots call, but 'I'm not sure about my timelines.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-06-03-blackmailing-ai-s-2027-apocalypse-dev-conf",
@@ -2054,7 +2279,9 @@
     "confidence": "low",
     "confidenceScore": 25,
     "confidenceReason": "Jimmy reports a DeepMind researcher's five-year forecast heard on a podcast — third-party attribution.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-06-03-blackmailing-ai-s-2027-apocalypse-dev-conf",
@@ -2077,7 +2304,9 @@
     "confidence": "medium",
     "confidenceScore": 55,
     "confidenceReason": "Matt personally finds AI 2027 believable but is narrating Scott Alexander et al.'s scenario.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-06-03-blackmailing-ai-s-2027-apocalypse-dev-conf",
@@ -2099,7 +2328,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Matt's own long-held call: an AI mass-casualty incident within a few years forces a slowdown.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-06-03-blackmailing-ai-s-2027-apocalypse-dev-conf",
@@ -2125,7 +2356,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy's bold dated call: 'next year the app store is going to be irrelevant.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-05-12-are-we-nearly-there-yet-artificial-general",
@@ -2147,7 +2380,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Jimmy's genuine 'final gambit' on AGI-to-ASI, but explicitly conditional on reaching AGI.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-05-12-are-we-nearly-there-yet-artificial-general",
@@ -2170,7 +2405,9 @@
     "confidence": "medium",
     "confidenceScore": 74,
     "confidenceReason": "Matt: 'some definition of AGI... in the next two or three years' — genuine, definition-hedged.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-04-15-gemini-2-5-ghibli-goes-viral-china-catches",
@@ -2192,7 +2429,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy's conditional forecast: open-source models keep the capability available even if Midjourney loses.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-04-15-gemini-2-5-ghibli-goes-viral-china-catches",
@@ -2215,7 +2454,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt dated call: frontier models get paywalled-source access 'within the next couple of years.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-04-01-tech-lords-rising-how-digital-feudalism-th",
@@ -2237,7 +2478,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Matt's 'well down that path' is a current-state assessment of digital feudalism more than a forecast.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-03-19-gpt4-5-qwen-takes-deepseek-s-crown-cancer",
@@ -2259,7 +2502,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy: top-model differences 'gonna go away quite soon' — genuine but casually stated.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-03-19-gpt4-5-qwen-takes-deepseek-s-crown-cancer",
@@ -2282,7 +2527,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Matt's longstanding view: biggest AI gains land in medicine over the 'next two, three years.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-03-11-llm-standoff-jimmy-and-matt-breakdown-the",
@@ -2304,7 +2551,9 @@
     "confidence": "medium",
     "confidenceScore": 52,
     "confidenceReason": "Matt relays an LM-Arena-derived hypothesis that xAI is 'potentially' going to lead — reporting a debate.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-03-11-llm-standoff-jimmy-and-matt-breakdown-the",
@@ -2326,7 +2575,9 @@
     "confidence": "low",
     "confidenceScore": 42,
     "confidenceReason": "Jimmy relays OpenAI's own GPT-5 plans ('they're looking to address') — vendor roadmap, not his call.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-02-26-digital-simulation-v-divine-creation-do-ai",
@@ -2349,7 +2600,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy: artificial consciousness 'might' arrive in ~20 years — hedged but genuine and dated.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s2-2025-02-26-digital-simulation-v-divine-creation-do-ai",
@@ -2372,7 +2625,9 @@
     "confidence": "medium",
     "confidenceScore": 72,
     "confidenceReason": "Matt's self-labeled 'prediction for 20 years' on micro-world simulations, hedged on scale.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s2-2025-02-26-digital-simulation-v-divine-creation-do-ai",
@@ -2394,7 +2649,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt firm and dated: 'there will be artificial forms in 20 years that believe they are conscious.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s2-2025-02-15-neural-defence-ai-s-military-innovations-a",
@@ -2416,7 +2673,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Matt's near-term reckoning call on AI recruitment screening, with a binary hedged outcome.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-02-15-neural-defence-ai-s-military-innovations-a",
@@ -2438,7 +2697,9 @@
     "confidence": "medium",
     "confidenceScore": 60,
     "confidenceReason": "Guest Tim Law genuinely forecasts growth in unmanned military systems; hedged with 'likely'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-02-08-ai-inflection-point-deepseek-s-trail-of-de",
@@ -2464,7 +2725,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Jimmy: hard takeoff 'could be less than a year away' — hedged with 'I don't know' and 'maybe'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-02-08-ai-inflection-point-deepseek-s-trail-of-de",
@@ -2486,7 +2749,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Matt: the $20 consumer tier is under threat, 'probably where we end up' — hedged structural call.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-02-08-ai-inflection-point-deepseek-s-trail-of-de",
@@ -2508,7 +2773,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt bluntly and repeatedly predicts Altman 'becomes a target' who won't live to old age.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-01-29-china-s-ai-revolution-part-2-unearthing-in",
@@ -2530,7 +2797,9 @@
     "confidence": "medium",
     "confidenceScore": 60,
     "confidenceReason": "Jimmy's genuine view: current-paradigm LLMs plateau, so AGI arrives as a 'surprise attack.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-01-29-china-s-ai-revolution-part-2-unearthing-in",
@@ -2552,7 +2821,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Matt's structural claim that regulators stay a generation behind AI unless governance gets nimble.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-01-26-emergency-podcast-deepseek-shakes-the-foun",
@@ -2574,7 +2845,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Matt: watered-down-definition AGI arrives 'pretty soon' — genuine, definition-caveated.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-01-26-emergency-podcast-deepseek-shakes-the-foun",
@@ -2596,7 +2869,9 @@
     "confidence": "medium",
     "confidenceScore": 52,
     "confidenceReason": "Hedged hypothetical: Stargate datacenters obsolete overnight — 'I think that could happen, yeah.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-01-06-battle-of-the-systems-geopolitics-china-sh",
@@ -2618,7 +2893,9 @@
     "confidence": "low",
     "confidenceScore": 28,
     "confidenceReason": "Throwaway 'you never know, maybe maybe' fusion quip that ends in a self-evident joke.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-01-06-battle-of-the-systems-geopolitics-china-sh",
@@ -2640,7 +2917,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Guest Grace Shao's genuine but very broad 'AI is another internet' outlook.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2025-01-06-battle-of-the-systems-geopolitics-china-sh",
@@ -2662,7 +2941,9 @@
     "confidence": "medium",
     "confidenceScore": 50,
     "confidenceReason": "Guest frames rich-get-richer as a risk question — hedged, exploratory.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-12-24-christmas-special-voice-clones-artificial",
@@ -2684,7 +2965,9 @@
     "confidence": "low",
     "confidenceScore": 45,
     "confidenceReason": "Jimmy's 'I'd be surprised if people aren't already' claim — a current-state inference, not a forecast.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-12-24-christmas-special-voice-clones-artificial",
@@ -2705,7 +2988,9 @@
     "confidence": "medium",
     "confidenceScore": 56,
     "confidenceReason": "Jimmy's aphoristic 'this is the worst it's ever going to be' — genuine but a generic maxim.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-12-24-christmas-special-voice-clones-artificial",
@@ -2727,7 +3012,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy's genuine view: AI replaces jobs and functional work but not the creative arts.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-12-17-voice-cloning-artists-against-ai-ai-jesus",
@@ -2753,7 +3040,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Matt: next year brings more enterprise adoption and productivity gains, hedged with 'maybe'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-12-17-voice-cloning-artists-against-ai-ai-jesus",
@@ -2774,7 +3063,9 @@
     "confidence": "medium",
     "confidenceScore": 54,
     "confidenceReason": "Jimmy's web-analogy forecast that business AI applications arrive far faster — vague.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-12-17-voice-cloning-artists-against-ai-ai-jesus",
@@ -2796,7 +3087,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Matt stands by his since-episode-one riots prediction, conditional on jobs going badly.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-12-01-china-s-ai-revolution-part-1-innovations-a",
@@ -2819,7 +3112,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy's direct dated personal call: AGI around 2030, not Musk's 2026.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-12-01-china-s-ai-revolution-part-1-innovations-a",
@@ -2841,7 +3136,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Guest Kristy Loke's analysis: export controls push China to build its own semiconductor sector.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-12-01-china-s-ai-revolution-part-1-innovations-a",
@@ -2862,7 +3159,9 @@
     "confidence": "medium",
     "confidenceScore": 60,
     "confidenceReason": "Jimmy's structural call: most people meet AI through search-engine integration, not chatbots.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-11-21-top-10-ai-use-cases-jimmy-and-matt-recomme",
@@ -2883,7 +3182,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy casual but genuine: video is the next deepfake frontier — 'it will be next.'",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-11-21-top-10-ai-use-cases-jimmy-and-matt-recomme",
@@ -2904,7 +3205,9 @@
     "confidence": "medium",
     "confidenceScore": 60,
     "confidenceReason": "Matt: 'won't be long until' AI-character video summaries exist — genuine, undated.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-11-14-the-one-off-covid-epic-warning-this-episod",
@@ -2930,7 +3233,9 @@
     "confidence": "low",
     "confidenceScore": 35,
     "confidenceReason": "Jimmy relays Trump's own stated plan to repeal the 2023 AI executive order — third-party statement.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-11-14-the-one-off-covid-epic-warning-this-episod",
@@ -2959,7 +3264,9 @@
     "confidence": "high",
     "confidenceScore": 82,
     "confidenceReason": "Jimmy reaffirms his own prior hot take that OpenAI will be absorbed or gone within a few years.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-11-14-the-one-off-covid-epic-warning-this-episod",
@@ -2981,7 +3288,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt explicitly labels it his 'hot take', committing to AI mitigating COVID-driven cognitive workforce loss.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-11-14-the-one-off-covid-epic-warning-this-episod",
@@ -3003,7 +3312,9 @@
     "confidence": "medium",
     "confidenceScore": 65,
     "confidenceReason": "Jimmy hedges with 'I think maybe' while forecasting 20-30 year COVID societal recovery.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-11-14-the-one-off-covid-epic-warning-this-episod",
@@ -3026,7 +3337,9 @@
     "confidence": "high",
     "confidenceScore": 82,
     "confidenceReason": "Matt commits to a COVID 'day of reckoning' arriving much sooner than the decade AIDS took.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-11-06-healing-trust-preserving-the-doctor-patien",
@@ -3047,7 +3360,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy's aging-boomer healthcare pressure trend is genuine but broadly consensus.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-11-06-healing-trust-preserving-the-doctor-patien",
@@ -3068,7 +3383,9 @@
     "confidence": "medium",
     "confidenceScore": 70,
     "confidenceReason": "Guest doctor clearly expects AI surgical robots to arrive, though hedged and near-consensus.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-11-06-healing-trust-preserving-the-doctor-patien",
@@ -3089,7 +3406,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Guest's conditional view: AI-like doctors 'may' increase patient dissatisfaction.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-10-30-interview-with-an-ai-jimmy-matt-s-live-int",
@@ -3111,7 +3430,9 @@
     "confidence": "medium",
     "confidenceScore": 60,
     "confidenceReason": "AI guest Cerebras hedges with 'likely', forecasting protests and government intervention as AI spreads.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-10-30-interview-with-an-ai-jimmy-matt-s-live-int",
@@ -3132,7 +3453,9 @@
     "confidence": "medium",
     "confidenceScore": 50,
     "confidenceReason": "ChatGPT guest gives hedged consensus forecast of rising AI-generated content and deepfakes.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-10-30-interview-with-an-ai-jimmy-matt-s-live-int",
@@ -3153,7 +3476,9 @@
     "confidence": "high",
     "confidenceScore": 82,
     "confidenceReason": "Jimmy confidently predicts NPUs becoming ubiquitous in phones and laptops 'for sure'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-10-23-gpt-voice-pocket-ai-s-nobel-prize-matt-jim",
@@ -3178,7 +3503,9 @@
     "confidence": "high",
     "confidenceScore": 85,
     "confidenceReason": "Matt stakes a crisp dated call: voice-clone podcast tool in three to six months.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-10-23-gpt-voice-pocket-ai-s-nobel-prize-matt-jim",
@@ -3199,7 +3526,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt commits: free frontier-model access peaks now, commercialization ends it.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-10-23-gpt-voice-pocket-ai-s-nobel-prize-matt-jim",
@@ -3220,7 +3549,9 @@
     "confidence": "medium",
     "confidenceScore": 60,
     "confidenceReason": "Jimmy hedges ('probably', 'I think') on seamless local-cloud AI devices.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-10-23-gpt-voice-pocket-ai-s-nobel-prize-matt-jim",
@@ -3249,7 +3580,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy says he'd 'genuinely not be surprised' if OpenAI gone in five years; echoes commentators.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s2-2024-10-16-dark-room-robotic-rhythms-how-ai-is-rewrit",
@@ -3270,7 +3603,9 @@
     "confidence": "low",
     "confidenceScore": 38,
     "confidenceReason": "Guest muses hypothetically about Hendrix-style AI models; 'would it be able to', not a committed call.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-10-16-dark-room-robotic-rhythms-how-ai-is-rewrit",
@@ -3291,7 +3626,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy extrapolates from a hypothetical clone-voice scenario to the end of recorded albums.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-10-10-stealer-of-souls-can-notebook-lm-really-re",
@@ -3312,7 +3649,9 @@
     "confidence": "low",
     "confidenceScore": 30,
     "confidenceReason": "Matt's 'end of podcasts' is throwaway hyperbole, immediately walked back and joked about.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-10-10-stealer-of-souls-can-notebook-lm-really-re",
@@ -3334,7 +3673,9 @@
     "confidence": "low",
     "confidenceScore": 25,
     "confidenceReason": "NotebookLM relays 'some experts are predicting' fivefold energy growth; third-party forecast, AI speaker.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-10-05-shocking-ai-incidents-from-wrongful-convic",
@@ -3355,7 +3696,9 @@
     "confidence": "low",
     "confidenceScore": 28,
     "confidenceReason": "Matt reads out John Arnold's Substack theory, only adding 'hopefully that's where we end up'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-10-05-shocking-ai-incidents-from-wrongful-convic",
@@ -3376,7 +3719,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Jimmy's own feeling: AI-caused catastrophic military news 'not that far down the road', hedged by hope.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-10-05-shocking-ai-incidents-from-wrongful-convic",
@@ -3397,7 +3742,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy confidently states misinformation will grow more frequent but offers consensus-style observation.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-09-25-artificial-appetite-is-our-ai-powered-futu",
@@ -3418,7 +3765,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy crisply predicts o1-style reasoning appearing in open source and Google models soon.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-09-25-artificial-appetite-is-our-ai-powered-futu",
@@ -3439,7 +3788,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Jimmy's genuine view that AI backlash comes only once harm becomes personal; hedged framing.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-09-25-artificial-appetite-is-our-ai-powered-futu",
@@ -3461,7 +3812,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Jimmy wonders speculatively about human music becoming artisanal in 20-50 years.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-09-25-artificial-appetite-is-our-ai-powered-futu",
@@ -3486,7 +3839,9 @@
     "confidence": "medium",
     "confidenceScore": 55,
     "confidenceReason": "Conditional: 'if things go the way we think', society will be forced to react.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-09-18-useless-eaters-are-alternative-social-mode",
@@ -3507,7 +3862,9 @@
     "confidence": "medium",
     "confidenceScore": 72,
     "confidenceReason": "Matt commits to his 'most likely outcome' of revolution or badly-ending future under current systems.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-09-18-useless-eaters-are-alternative-social-mode",
@@ -3532,7 +3889,9 @@
     "confidence": "medium",
     "confidenceScore": 55,
     "confidenceReason": "Conditional scenario: blundering into wholesale AI job loss brings fast massive unrest.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-09-18-useless-eaters-are-alternative-social-mode",
@@ -3553,7 +3912,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy's hedged personal view ('my view... probably') that new social model is needed long term.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-09-04-tongue-scans-ai-gaming-kill-switches-matt",
@@ -3574,7 +3935,9 @@
     "confidence": "medium",
     "confidenceScore": 60,
     "confidenceReason": "Jimmy's conditional tech claim: AI game characters viable once inference chips ship widely.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-09-04-tongue-scans-ai-gaming-kill-switches-matt",
@@ -3596,7 +3959,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy commits: lightweight VR shades arrive 'probably a few years off' and VR then takes off.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-09-04-tongue-scans-ai-gaming-kill-switches-matt",
@@ -3617,7 +3982,9 @@
     "confidence": "high",
     "confidenceScore": 82,
     "confidenceReason": "Matt: 'I really am sure' SB-1047 becomes the precursor of national US frontier-model legislation.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real",
@@ -3642,7 +4009,9 @@
     "confidence": "high",
     "confidenceScore": 85,
     "confidenceReason": "Explicit prediction segment: Jimmy calls GPT-5 by end-2024 a better LLM but no revolution.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real",
@@ -3667,7 +4036,9 @@
     "confidence": "high",
     "confidenceScore": 85,
     "confidenceReason": "Explicit dated prediction: Google releasing agentic models by March 2025, taking enterprise lead.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real",
@@ -3692,7 +4063,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Explicit dated prediction: open-source model bans within a year, despite Matt hoping he's wrong.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real",
@@ -3717,7 +4090,9 @@
     "confidence": "high",
     "confidenceScore": 82,
     "confidenceReason": "Explicit dated prediction: AI discovers an antibiotic and screens diseases from photos within a year.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real",
@@ -3743,7 +4118,115 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Prediction segment: agentic AI commonplace and workplace robots arriving by end of 2025.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
+  },
+  {
+    "episodeSlug": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real",
+    "episodeTitle": "THE SECRET AI TAKEOVER: The terrifying reality, are you already a digital slave?",
+    "episodeDate": "2024-08-24T09:00:00.000Z",
+    "id": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real-4274-an-ai-model-will-cause-tens-of-billions-in-finan",
+    "timestampSec": 4274,
+    "host": "Matt",
+    "claim": "By the end of 2025, an AI model will trigger an event causing tens of billions of US dollars in financial losses (cyber outage, rogue algorithm, or misuse), sparking fear and suspicion of frontier AI.",
+    "quote": "The first one is an AI model, whether that's a large language model or whether we have a different architecture by then will make a decision or carry out an action which causes financial losses into the tens of billions of US dollars, and it could be either a cyber outage, it could be a rogue algorithm, it could just be down to misuse, but this then results in the beginning of a period of fear and suspicion of frontier AI models.",
+    "category": "dated",
+    "targetDate": "2025-12-31",
+    "timeframeLabel": "By end of 2025",
+    "status": "incorrect",
+    "outcomeSummary": "No single AI model action, rogue algorithm, or AI-caused cyber outage produced tens of billions in direct financial losses by the end of 2025 (DeepSeek's January 2025 sell-off was a stock-market repricing rather than a rogue AI incident), though AI-driven cyber shocks escalated in 2026.",
+    "verifiedAt": "2026-12-12",
+    "topics": [
+      "ai-risk",
+      "cybersecurity",
+      "finance"
+    ],
+    "confidence": "high",
+    "confidenceScore": 88,
+    "confidenceReason": "Explicit Summer 2024 formal end-of-2025 prediction by Matt during the dedicated predictions segment.",
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
+  },
+  {
+    "episodeSlug": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real",
+    "episodeTitle": "THE SECRET AI TAKEOVER: The terrifying reality, are you already a digital slave?",
+    "episodeDate": "2024-08-24T09:00:00.000Z",
+    "id": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real-4345-text-to-video-apps-like-sora-will-still-be-a-dis",
+    "timestampSec": 4345,
+    "host": "Matt",
+    "claim": "By the end of 2025, text-to-video apps like Sora will still be a disappointment and lagging behind more practical uses of AI.",
+    "quote": "Text to video apps like sora will still be a disappointment and they will still be lagging behind more practical uses, which hopefully, by then, will have taken over the focus of ai from novelty applications.",
+    "category": "dated",
+    "targetDate": "2025-12-31",
+    "timeframeLabel": "By end of 2025",
+    "status": "incorrect",
+    "outcomeSummary": "Matt conceded this miss on air in Prophet Profits Losses (July 2025) after Google Veo 3 and the viral ,000 AI-generated Kalshi NBA Finals commercial arrived; by late 2025, Veo 3, Sora 2, Kling and Runway made text-to-video commercially viable.",
+    "verifiedAt": "2026-12-12",
+    "topics": [
+      "ai-video",
+      "sora",
+      "creative-industries"
+    ],
+    "confidence": "high",
+    "confidenceScore": 88,
+    "confidenceReason": "Explicit Summer 2024 formal end-of-2025 prediction by Matt, revisited and scored on air in Prophet Profits Losses.",
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
+  },
+  {
+    "episodeSlug": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real",
+    "episodeTitle": "THE SECRET AI TAKEOVER: The terrifying reality, are you already a digital slave?",
+    "episodeDate": "2024-08-24T09:00:00.000Z",
+    "id": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real-4361-we-will-see-the-first-film-or-tv-show-with-ai-ge",
+    "timestampSec": 4361,
+    "host": "Jimmy",
+    "claim": "By the end of 2025, we will see the first mainstream film or TV show using AI-generated VFX.",
+    "quote": "I'll put my money where my mouth was, as you said, and I think by the end of 2025, we're going to see the first film, tv show, whatever it is probably film, I guess with ai generated vfx in it.",
+    "category": "dated",
+    "targetDate": "2025-12-31",
+    "timeframeLabel": "By end of 2025",
+    "status": "correct",
+    "outcomeSummary": "Netflix confirmed using generative AI VFX for a major collapsing-building sequence in its 2025 sci-fi series The Eternaut, and major studios adopted generative AI VFX across film and TV releases in 2025. Matt conceded the win on air in Prophet Profits Losses.",
+    "verifiedAt": "2026-12-12",
+    "topics": [
+      "ai-video",
+      "film-tv",
+      "vfx"
+    ],
+    "confidence": "high",
+    "confidenceScore": 90,
+    "confidenceReason": "Explicit Summer 2024 formal end-of-2025 prediction by Jimmy, scored as a win on air in Prophet Profits Losses.",
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
+  },
+  {
+    "episodeSlug": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real",
+    "episodeTitle": "THE SECRET AI TAKEOVER: The terrifying reality, are you already a digital slave?",
+    "episodeDate": "2024-08-24T09:00:00.000Z",
+    "id": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real-4675-by-the-end-of-2026-we-will-see-massive-societal-",
+    "timestampSec": 4675,
+    "host": "Jimmy",
+    "claim": "By the end of 2026, we will see massive societal upheaval from AI replacing or seriously augmenting jobs, alongside early UBI experiments.",
+    "quote": "By the end of 2026, we are genuinely gonna see massive upheaval in terms of ai replacing jobs or well, seriously augmenting jobs... I think we'll start to see societal problems off the back of it, unfortunately, but hopefully, on a positive side, we will also start to see some experiments into UBI.",
+    "category": "dated",
+    "targetDate": "2026-12-31",
+    "timeframeLabel": "By end of 2026",
+    "status": "pending",
+    "topics": [
+      "jobs",
+      "ubi",
+      "society"
+    ],
+    "confidence": "high",
+    "confidenceScore": 90,
+    "confidenceReason": "Jimmy's flagship Summer 2024 end-of-2026 prediction, revisited on air in Prophet Profits Losses.",
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real",
@@ -3765,7 +4248,34 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Prediction segment: Jimmy expects home robots by end of 2026, hedged 'maybe not commonplace'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
+  },
+  {
+    "episodeSlug": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real",
+    "episodeTitle": "THE SECRET AI TAKEOVER: The terrifying reality, are you already a digital slave?",
+    "episodeDate": "2024-08-24T09:00:00.000Z",
+    "id": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real-4858-by-the-end-of-2026-full-scale-mass-protests-and-",
+    "timestampSec": 4858,
+    "host": "Matt",
+    "claim": "By the end of 2026, full-scale mass protests and rioting (hundreds of thousands to millions) will erupt across developed economies over AI job losses, attacking AI firms and forcing hasty government restrictions.",
+    "quote": "My prediction, by the end of 2026, there will be full scale mass protests in most of the highly developed economies where AI has really started to take jobs... hundreds of thousands, if not more, perhaps millions, across countries attacking the headquarters of big AI firms... and many countries then rush to put in place hastily developed policies restricting replacement of people.",
+    "category": "dated",
+    "targetDate": "2026-12-31",
+    "timeframeLabel": "By end of 2026",
+    "status": "pending",
+    "topics": [
+      "ai-backlash",
+      "jobs",
+      "policy"
+    ],
+    "confidence": "high",
+    "confidenceScore": 92,
+    "confidenceReason": "Matt's flagship Summer 2024 end-of-2026 prediction, revisited on air in Prophet Profits Losses and The Great AI Backlash.",
+    "reviewStatus": "pending_review",
+    "tier": "official",
+    "featured": true
   },
   {
     "episodeSlug": "s2-2024-08-24-the-secret-ai-takeover-the-terrifying-real",
@@ -3787,7 +4297,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Matt calls unrest 'an inevitability' but conditional on mass AI job displacement.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-08-14-information-overload-how-social-media-and",
@@ -3808,7 +4320,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy genuinely commits: deepfakes weaponised against elections soon, no solution yet.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-08-14-information-overload-how-social-media-and",
@@ -3830,7 +4344,9 @@
     "confidence": "medium",
     "confidenceScore": 50,
     "confidenceReason": "Jimmy is uncertain and partly dissents from Matt, merely conceding X 'might not' exist.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-08-14-information-overload-how-social-media-and",
@@ -3851,7 +4367,9 @@
     "confidence": "medium",
     "confidenceScore": 52,
     "confidenceReason": "Jimmy's conditional observation about fringe theories losing 'conspiracy' label once majority-believed.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-08-07-llama-open-source-crowdstrike-hype-jimmy-a",
@@ -3872,7 +4390,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy's flat personal call that LLM improvements are plateauing, stated without much hedging.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-08-07-llama-open-source-crowdstrike-hype-jimmy-a",
@@ -3900,7 +4420,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Matt's genuine analysis that China 'almost catches up' and good-enough models suffice for most uses.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-08-07-llama-open-source-crowdstrike-hype-jimmy-a",
@@ -3921,7 +4443,9 @@
     "confidence": "medium",
     "confidenceScore": 60,
     "confidenceReason": "Jimmy hedges ('probably') that productive agentic apps drive the next AI investment wave.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-31-the-sustainability-series-unlocking-ai-for",
@@ -3942,7 +4466,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Guest says AI sign-language interpretation is 'on its way' while stressing massive data barriers.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-31-the-sustainability-series-unlocking-ai-for",
@@ -3963,7 +4489,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Jimmy's vague optimism: 'I'm sure' new apps will massively improve accessibility.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-31-the-sustainability-series-unlocking-ai-for",
@@ -3984,7 +4512,9 @@
     "confidence": "medium",
     "confidenceScore": 60,
     "confidenceReason": "Guest's genuine worry about 'this will do because it's cheaper' AI displacing skilled accessibility workers.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-24-factories-of-resilience-how-ai-is-changing",
@@ -4009,7 +4539,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Matt researched it and extrapolates 30% bot traffic to 50% 'within the next year or two'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-24-factories-of-resilience-how-ai-is-changing",
@@ -4030,7 +4562,9 @@
     "confidence": "low",
     "confidenceScore": 30,
     "confidenceReason": "Wrong speaker: the superintelligence quote at 3413s is spoken by Matt, not Jimmy.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-24-factories-of-resilience-how-ai-is-changing",
@@ -4052,7 +4586,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Guest is 'pretty convinced' holographic stand-up comedians arrive within 10 years, with logic.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-17-the-top-10-ai-apps-for-summer-2024-the-bes",
@@ -4073,7 +4609,9 @@
     "confidence": "medium",
     "confidenceScore": 55,
     "confidenceReason": "Jimmy relays Groq/Cerebras company aims of 100x efficiency; partly describing vendor claims.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-17-the-top-10-ai-apps-for-summer-2024-the-bes",
@@ -4094,7 +4632,9 @@
     "confidence": "medium",
     "confidenceScore": 65,
     "confidenceReason": "Jimmy confidently predicts Apple ships a Copilot-style assistant, but vague timing, safe consensus.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-17-the-top-10-ai-apps-for-summer-2024-the-bes",
@@ -4114,7 +4654,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Jimmy's confident but consensus view that video generation improves rapidly like image generation did.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-10-degrees-of-deception-how-ai-will-disrupt-h",
@@ -4136,7 +4678,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Matt applies the seven-year adoption heuristic to forecast full AI integration by ~2029.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-10-degrees-of-deception-how-ai-will-disrupt-h",
@@ -4157,7 +4701,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Jimmy is sure all workplaces will use AI by the time today's students start jobs.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-05-election-interference-the-shocking-truth-a",
@@ -4179,7 +4725,9 @@
     "confidence": "medium",
     "confidenceScore": 50,
     "confidenceReason": "Jimmy poses it as a question of when, not a committed forecast; references an article.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-05-election-interference-the-shocking-truth-a",
@@ -4201,7 +4749,9 @@
     "confidence": "low",
     "confidenceScore": 35,
     "confidenceReason": "Jimmy relays 'this article said' about deepfakes nudging low-profile races; third-party content.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-05-election-interference-the-shocking-truth-a",
@@ -4227,7 +4777,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Matt's genuine near-term call that deepfake efforts concentrate on the November 2024 US election.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-03-the-tech-optimist-from-generalist-to-ai-in",
@@ -4249,7 +4801,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Guest Ben Cook says a bubble exists and hype is deflating, hedged with 'I feel like'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-03-the-tech-optimist-from-generalist-to-ai-in",
@@ -4271,7 +4825,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt 'genuinely thinks' data-center attacks and Altman being unable to appear publicly will happen.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-03-the-tech-optimist-from-generalist-to-ai-in",
@@ -4294,7 +4850,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Guest predicts 5-10 year expectation of AI skills for job applicants; genuine but hedged.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-07-03-the-tech-optimist-from-generalist-to-ai-in",
@@ -4316,7 +4874,9 @@
     "confidence": "low",
     "confidenceScore": 32,
     "confidenceReason": "Matt attributes it to a 'school of thought' then pivots into an AI-host joke; banter.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-06-27-emergency-episode-safe-superintelligence-a",
@@ -4338,7 +4898,9 @@
     "confidence": "low",
     "confidenceScore": 40,
     "confidenceReason": "Matt's musing that ASI-imminence claims 'maybe' will change is a weak hedge, not a real call.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-06-27-emergency-episode-safe-superintelligence-a",
@@ -4360,7 +4922,9 @@
     "confidence": "medium",
     "confidenceScore": 52,
     "confidenceReason": "Conditional: if SSI foregrounds safety, 'maybe' OpenAI rethinks; Jimmy's hedged hope.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-06-27-emergency-episode-safe-superintelligence-a",
@@ -4386,7 +4950,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Jimmy's confident pattern-based inference that 3.5 Opus and Haiku follow Sonnet.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-06-27-emergency-episode-safe-superintelligence-a",
@@ -4415,7 +4981,9 @@
     "confidence": "medium",
     "confidenceScore": 65,
     "confidenceReason": "Matt confident but consensus observation that Anthropic's model lead changes hands within weeks.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-06-24-podcast-relaunch-it-s-time-to-urgently-act",
@@ -4437,7 +5005,9 @@
     "confidence": "medium",
     "confidenceScore": 55,
     "confidenceReason": "Matt explicitly spreads 3-30 years: 'we just don't know' on existential threat timing.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-06-24-podcast-relaunch-it-s-time-to-urgently-act",
@@ -4459,7 +5029,9 @@
     "confidence": "medium",
     "confidenceScore": 60,
     "confidenceReason": "Jimmy's conditional view that visible job losses make AI a real political topic.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-06-24-podcast-relaunch-it-s-time-to-urgently-act",
@@ -4481,7 +5053,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Jimmy sees 'huge potential' for centralization of power over coming years; hedged.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s2-2024-06-24-podcast-relaunch-it-s-time-to-urgently-act",
@@ -4507,7 +5081,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Matt predicts AI governance rises on the agenda once 2024 elections settle.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-06-18-comms-pr-it-all-comes-down-to-trust-with-s",
@@ -4533,7 +5109,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt makes an explicit one-year bet that far more people engage with and worry about AI.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-06-18-comms-pr-it-all-comes-down-to-trust-with-s",
@@ -4559,7 +5137,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Guest forecasts PR hesitancy fading in 6-12 months with structural industry impact.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-06-18-comms-pr-it-all-comes-down-to-trust-with-s",
@@ -4585,7 +5165,9 @@
     "confidence": "medium",
     "confidenceScore": 70,
     "confidenceReason": "Matt estimates nuanced AI crisis-management systems 'maybe a couple of years off'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-06-18-comms-pr-it-all-comes-down-to-trust-with-s",
@@ -4608,7 +5190,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy hedged ('maybe') 5-10 year call on a one-person-plus-AI billion-dollar company; echoes others.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-30-jobs-is-the-impact-of-ai-on-jobs-heating-u",
@@ -4630,7 +5214,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Jimmy predicts 'my job was taken by AI' stories become increasingly common.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-30-jobs-is-the-impact-of-ai-on-jobs-heating-u",
@@ -4653,7 +5239,9 @@
     "confidence": "low",
     "confidenceScore": 28,
     "confidenceReason": "Matt relays BT's announced layoff plans from an IT Pro article, not his own forecast.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-30-jobs-is-the-impact-of-ai-on-jobs-heating-u",
@@ -4675,7 +5263,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Matt's standing personal view: legislation arrives too late and highly reactive.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-30-jobs-is-the-impact-of-ai-on-jobs-heating-u",
@@ -4697,7 +5287,9 @@
     "confidence": "low",
     "confidenceScore": 20,
     "confidenceReason": "Matt reports what Geoffrey Hinton told Sunak about UBI; pure third-party attribution.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-23-ai-utopia-v-ai-dystopia-part-ii-dystopia",
@@ -4719,7 +5311,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Jimmy speculates how democratic backsliding 'would' begin; dystopian hypothetical.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-23-ai-utopia-v-ai-dystopia-part-ii-dystopia",
@@ -4742,7 +5336,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy's crisp dated call: within 2-3 years nothing online can be trusted.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-23-ai-utopia-v-ai-dystopia-part-ii-dystopia",
@@ -4765,7 +5361,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt commits to AI-goal manipulation arriving 'within 26 years' despite 'I don't know'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-23-ai-utopia-v-ai-dystopia-part-ii-dystopia",
@@ -4787,7 +5385,9 @@
     "confidence": "medium",
     "confidenceScore": 55,
     "confidenceReason": "Matt genuinely believes 'aimish' anti-AI communities will exist but vague and playful.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-15-ai-utopia-v-ai-dystopia-part-i-utopia",
@@ -4813,7 +5413,9 @@
     "confidence": "low",
     "confidenceScore": 25,
     "confidenceReason": "Matt relays the DeepMind CEO's two-year AlphaFold drug prediction; third party's forecast.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-15-ai-utopia-v-ai-dystopia-part-i-utopia",
@@ -4836,7 +5438,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt commits: in 10 years healthcare capability in an 'almost unimaginable' place.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-15-ai-utopia-v-ai-dystopia-part-i-utopia",
@@ -4858,7 +5462,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Jimmy summarizing the utopia scenario's logic (no jobs, UBI in 25 years), not staking an independent call.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-15-ai-utopia-v-ai-dystopia-part-i-utopia",
@@ -4881,7 +5487,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy: 'I can see that happening' — personal film/TV generation within 5-10 years.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-09-episode-10-recent-developments-in-ai-catch",
@@ -4907,7 +5515,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Jimmy extrapolates current trend: GPT-3.5-class models running locally within a year.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-09-episode-10-recent-developments-in-ai-catch",
@@ -4929,7 +5539,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Matt predicts the AI-music flood ends via saturation or Spotify crackdown.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-09-episode-10-recent-developments-in-ai-catch",
@@ -4955,7 +5567,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Matt estimates autumn launch for Google's already-announced agent products.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-09-episode-10-recent-developments-in-ai-catch",
@@ -4977,7 +5591,9 @@
     "confidence": "medium",
     "confidenceScore": 70,
     "confidenceReason": "Jimmy assembles existing pieces into confident 'just around the corner' human-indistinguishable call centers.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-01-the-sustainability-series-climind-an-ai-en",
@@ -4999,7 +5615,9 @@
     "confidence": "medium",
     "confidenceScore": 48,
     "confidenceReason": "Guest describes her own company's product roadmap; near-term business plan, not a forecast about the world.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-01-the-sustainability-series-climind-an-ai-en",
@@ -5021,7 +5639,9 @@
     "confidence": "medium",
     "confidenceScore": 60,
     "confidenceReason": "Guest's genuine worry that digital divide compounds climate vulnerability; hedged and meandering.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-01-the-sustainability-series-climind-an-ai-en",
@@ -5043,7 +5663,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Guest's crisp standard view: AI will create more jobs than it kills.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-05-01-the-sustainability-series-climind-an-ai-en",
@@ -5065,7 +5687,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt's studied personal view: job losses won't come as fast as scare stories claim.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-24-the-sustainability-series-energy-ai-with-a",
@@ -5087,7 +5711,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Guest calls continued solar/battery cost reductions 'a very safe prediction'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-24-the-sustainability-series-energy-ai-with-a",
@@ -5110,7 +5736,9 @@
     "confidence": "low",
     "confidenceScore": 32,
     "confidenceReason": "Matt explicitly cites unnamed 'forecasts' of 20% data-center energy share by 2030.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-24-the-sustainability-series-energy-ai-with-a",
@@ -5132,7 +5760,9 @@
     "confidence": "low",
     "confidenceScore": 40,
     "confidenceReason": "Guest describes AI job anxiety's psychological toll as already happening now.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-24-the-sustainability-series-energy-ai-with-a",
@@ -5155,7 +5785,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Guest expects sharp AI energy-consumption growth in the next few years, based on IEA figures.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-16-translation-helpful-tools-or-a-technologic",
@@ -5177,7 +5809,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Guest anticipates machine-translation post-editing discounts within a few years when near-perfect.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-16-translation-helpful-tools-or-a-technologic",
@@ -5199,7 +5833,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Guest: human interpreters needed for the foreseeable future, tipping point only eventually.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-16-translation-helpful-tools-or-a-technologic",
@@ -5225,7 +5861,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Matt confidently dates standalone local-chip real-time translation devices 'a year or two away'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-16-translation-helpful-tools-or-a-technologic",
@@ -5247,7 +5885,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Guest's hedged view that a 20-year-old starting a language now lacks a 25-year translation career.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-10-hospitality-crafting-unique-experiences-wi",
@@ -5269,7 +5909,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy hedged on kitchen robots; McDonald's burger-flippers rolling out 'not too distant future'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-10-hospitality-crafting-unique-experiences-wi",
@@ -5292,7 +5934,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Jimmy estimates robotics hits hospitality cleaning/back-office roles in about two to three years.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-10-hospitality-crafting-unique-experiences-wi",
@@ -5314,7 +5958,9 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Matt's speculative 'potentially' on consolidation as big hospitality players absorb the market.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-10-hospitality-crafting-unique-experiences-wi",
@@ -5336,7 +5982,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Jimmy's committed-feeling prediction: robot venues a short-lived novelty, backlash comes quickly.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-03-the-legal-sector-is-judgement-day-here",
@@ -5358,7 +6006,9 @@
     "confidence": "medium",
     "confidenceScore": 52,
     "confidenceReason": "Jimmy poses junior lawyer/paralegal availability as rhetorical questions in prep discussion.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-03-the-legal-sector-is-judgement-day-here",
@@ -5380,7 +6030,9 @@
     "confidence": "medium",
     "confidenceScore": 66,
     "confidenceReason": "Jimmy stakes 'my view' that law keeps a human in the loop, hedged 'could be completely wrong'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-03-the-legal-sector-is-judgement-day-here",
@@ -5402,7 +6054,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy's genuine view that AI creates as much legal work as it eliminates.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-04-03-the-legal-sector-is-judgement-day-here",
@@ -5425,7 +6079,9 @@
     "confidence": "medium",
     "confidenceScore": 70,
     "confidenceReason": "Matt's personal timeline: legal AI risk arrives in one or two years, quicker than assumed.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-28-robotics-foundations-of-future-labour",
@@ -5447,7 +6103,9 @@
     "confidence": "low",
     "confidenceScore": 40,
     "confidenceReason": "Jimmy describes the AI-training-AI feedback loop as already happening now, not a future call.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-28-robotics-foundations-of-future-labour",
@@ -5469,7 +6127,9 @@
     "confidence": "low",
     "confidenceScore": 32,
     "confidenceReason": "Matt's 'every PC and data center is obsolete' is hyperbolic present-tense observation.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-28-robotics-foundations-of-future-labour",
@@ -5491,7 +6151,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Jimmy confidently predicts workforce cuts blamed on anything but AI; no press statement will admit it.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-28-robotics-foundations-of-future-labour",
@@ -5514,7 +6176,9 @@
     "confidence": "medium",
     "confidenceScore": 52,
     "confidenceReason": "Jimmy's hedged 'who knows, maybe in 10 years' musing about home robots and safety.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-28-robotics-foundations-of-future-labour",
@@ -5536,7 +6200,9 @@
     "confidence": "medium",
     "confidenceScore": 55,
     "confidenceReason": "Jimmy confidently predicts social/human-interaction jobs grow rather than disappear.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-19-office-work-how-future-proof-are-executive",
@@ -5558,7 +6224,9 @@
     "confidence": "low",
     "confidenceScore": 28,
     "confidenceReason": "Clear joke: HR survives second-to-last 'because you need someone to fire them'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-19-office-work-how-future-proof-are-executive",
@@ -5580,7 +6248,9 @@
     "confidence": "medium",
     "confidenceScore": 52,
     "confidenceReason": "Matt frames it as what everyone already acknowledges; consensus statement about timing only.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-19-office-work-how-future-proof-are-executive",
@@ -5606,7 +6276,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy commits to 2024 bringing drop-in replacement AI agents and an AI PA for everyone.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-19-office-work-how-future-proof-are-executive",
@@ -5628,7 +6300,9 @@
     "confidence": "medium",
     "confidenceScore": 62,
     "confidenceReason": "Jimmy's conditional view: developers stay human-in-the-loop short term, architect roles long term.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-12-the-creative-industries-how-sora-and-text",
@@ -5650,7 +6324,9 @@
     "confidence": "low",
     "confidenceScore": 38,
     "confidenceReason": "Jimmy cites Tyler Perry's already-announced $800M pause as evidence; interpreting news, not predicting.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-12-the-creative-industries-how-sora-and-text",
@@ -5672,7 +6348,9 @@
     "confidence": "medium",
     "confidenceScore": 68,
     "confidenceReason": "Jimmy commits: slowing AI progress is 'off the cards', planning the only option.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-12-the-creative-industries-how-sora-and-text",
@@ -5698,7 +6376,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy's dated call: prompt a full-length AI feature film within 12 months.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-12-the-creative-industries-how-sora-and-text",
@@ -5721,7 +6401,9 @@
     "confidence": "high",
     "confidenceScore": 80,
     "confidenceReason": "Jimmy commits: creative-sector job losses absolutely arrive within about five years.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-01-preparing-for-ai-introducing-the-ai-podcas",
@@ -5743,7 +6425,9 @@
     "confidence": "low",
     "confidenceScore": 38,
     "confidenceReason": "Jimmy explicitly quotes the consensus saying 'as everyone in the AI sphere always says'.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-01-preparing-for-ai-introducing-the-ai-podcas",
@@ -5765,7 +6449,9 @@
     "confidence": "low",
     "confidenceScore": 40,
     "confidenceReason": "Jimmy asserts you've probably already talked to an AI; current-state claim, not a prediction.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-01-preparing-for-ai-introducing-the-ai-podcas",
@@ -5787,7 +6473,9 @@
     "confidence": "low",
     "confidenceScore": 32,
     "confidenceReason": "Matt asserts present-tense 50%+ artificial internet content, not a future prediction.",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   },
   {
     "episodeSlug": "s1-2024-03-01-preparing-for-ai-introducing-the-ai-podcas",
@@ -5809,6 +6497,8 @@
     "confidence": "medium",
     "confidenceScore": 58,
     "confidenceReason": "Guest's conditional claim that AI-like medicine breeds patient rebellion; quote slightly garbled ('satisfaction').",
-    "reviewStatus": "pending_review"
+    "reviewStatus": "pending_review",
+    "tier": "casual",
+    "featured": false
   }
 ]

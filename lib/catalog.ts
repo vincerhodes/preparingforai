@@ -8,9 +8,14 @@ import type {
   EpisodeMeta,
   HostProfile,
   Prediction,
+  PredictionEpisodeSpotlight,
   TranscriptSnippetMatch,
   TranscriptTurn,
 } from "./types";
+import {
+  isOfficialPrediction,
+  PREDICTION_EPISODES,
+} from "./prediction-episodes";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const DEFAULT_SEARCH_LIMIT = 20;
@@ -110,6 +115,35 @@ export function getBenchmarkPredictions(): BenchmarkPrediction[] {
 
 export function getPredictionsByEpisode(slug: string): Prediction[] {
   return getPredictions().filter((prediction) => prediction.episodeSlug === slug);
+}
+
+export function getOfficialPredictions(): Prediction[] {
+  return getPredictions().filter(isOfficialPrediction);
+}
+
+export function getPredictionEpisodes(): Array<
+  PredictionEpisodeSpotlight & {
+    officialCount: number;
+    correctCount: number;
+    incorrectCount: number;
+    partialCount: number;
+    pendingCount: number;
+  }
+> {
+  const official = getOfficialPredictions();
+  return PREDICTION_EPISODES.map((spotlight) => {
+    const matching = official.filter(
+      (prediction) => prediction.episodeSlug === spotlight.slug,
+    );
+    return {
+      ...spotlight,
+      officialCount: matching.length,
+      correctCount: matching.filter((p) => p.status === "correct").length,
+      incorrectCount: matching.filter((p) => p.status === "incorrect").length,
+      partialCount: matching.filter((p) => p.status === "partial").length,
+      pendingCount: matching.filter((p) => p.status === "pending").length,
+    };
+  });
 }
 
 export function getHostProfiles(): Record<string, HostProfile> {
