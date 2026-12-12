@@ -4,8 +4,8 @@ import NavLink from "@/components/NavLink";
 import { site } from "@/site.config";
 
 const navItems = [
-  { label: "Home", href: "/" },
   { label: "Episodes", href: "/episodes" },
+  { label: "Prep Kit", href: "/prep" },
   { label: "Predictions", href: "/predictions" },
   { label: "Articles", href: "/articles" },
   { label: "Forum", href: "/forum" },

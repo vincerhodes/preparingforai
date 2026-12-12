@@ -129,6 +129,62 @@ export default async function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="prep-kit-callout">
+        <div className="rounded-2xl border border-accent/40 bg-surface p-6 sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
+              Free Public-Service Toolkit
+            </p>
+            <span className="rounded-full border border-border bg-background/70 px-3 py-0.5 text-xs text-muted">
+              No logins · No tracking · No ads
+            </span>
+          </div>
+          <h2
+            id="prep-kit-callout"
+            className="mt-2 text-2xl font-bold tracking-tight text-foreground"
+          >
+            AI-Era Security Prep Kit
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            Practical, calm steps to protect yourself, older parents, and your
+            small business from AI voice cloning, real-time phishing, and
+            business email spoofing — built to share with anyone.
+          </p>
+          <div className="mt-4 grid gap-2.5 text-xs text-foreground/90 sm:grid-cols-2">
+            <div className="rounded-lg border border-border/80 bg-background/50 px-3.5 py-2.5">
+              <span className="font-semibold text-accent">Role Checklist</span>{" "}
+              — 15-min quick wins &amp; weekend lockdown saved in your browser
+            </div>
+            <div className="rounded-lg border border-border/80 bg-background/50 px-3.5 py-2.5">
+              <span className="font-semibold text-accent">Click-Path Guides</span>{" "}
+              — Kill SMS recovery &amp; add passkeys on Google, Apple &amp; Microsoft
+            </div>
+            <div className="rounded-lg border border-border/80 bg-background/50 px-3.5 py-2.5">
+              <span className="font-semibold text-accent">Printable Cards</span>{" "}
+              — Family Safe-Word fridge card &amp; Small Business Wire SOP
+            </div>
+            <div className="rounded-lg border border-border/80 bg-background/50 px-3.5 py-2.5">
+              <span className="font-semibold text-accent">Email Spoof Check</span>{" "}
+              — Browser-side SPF/DMARC/DKIM check with zero server logging
+            </div>
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <Link
+              href="/prep"
+              className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-accent-hover"
+            >
+              Open the Prep Kit &rarr;
+            </Link>
+            <Link
+              href="/prep#triage"
+              className="rounded-full border border-border bg-background/60 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+            >
+              Take the 60-sec check
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="latest-episodes">
         <div className="mb-5 flex items-baseline justify-between">
           <h2 id="latest-episodes" className="text-2xl font-bold text-foreground">
