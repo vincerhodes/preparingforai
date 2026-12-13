@@ -42,3 +42,19 @@ This version has breaking changes — APIs, conventions, and file structure may 
   - `npm run sync:episodes` — pull new episodes from the Buzzsprout RSS feed
   - `npm run predictions:due` — list predictions due for verification
   - `npm run prediction:add` — add a new prediction to `data/predictions.json`
+
+## Production Deploy (`apps-1` VPS — `preparingforai.net`)
+
+Hosted on Hetzner `apps-1` (`jimmy@49.12.71.240`) behind Caddy as a `node:22-alpine` container (`preparingforai` service in `/home/jimmy/apps/docker-compose.yml`). Deploy after green `npm run lint && npm run build`:
+
+```bash
+cp -r .next/static .next/standalone/.next/
+cp -r public .next/standalone/
+rsync -az --delete \
+  --exclude='studio/' --exclude='.herdr/' --exclude='.env*' --exclude='quality_reports/' \
+  .next/standalone/ jimmy@49.12.71.240:/home/jimmy/apps/preparingforai/
+ssh -o BatchMode=yes jimmy@49.12.71.240 \
+  "docker compose -f /home/jimmy/apps/docker-compose.yml restart preparingforai"
+```
+
+Verify `200 OK` on `https://preparingforai.net/`, `https://preparingforai.net/prep`, and static assets under `/_next/static/`.
