@@ -33,10 +33,10 @@ export default function PrepGuides({
               role="tab"
               aria-selected={isActive}
               onClick={() => onSelectPlatform(item.id)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+              className={`prep-btn rounded-full px-3.5 py-1.5 text-xs ${
                 isActive
-                  ? "border-accent bg-accent font-bold text-slate-900"
-                  : "border-border bg-surface text-muted hover:border-accent hover:text-accent"
+                  ? "border border-accent bg-accent font-bold text-slate-950"
+                  : "prep-card font-medium text-muted hover:border-accent/60 hover:text-accent"
               }`}
             >
               {item.shortLabel}
@@ -46,14 +46,19 @@ export default function PrepGuides({
       </div>
 
       <div
+        key={guide.id}
         role="tabpanel"
-        className="rounded-xl border border-border bg-surface p-5 sm:p-6"
+        className="prep-panel-enter rounded-xl border border-border bg-surface p-5 sm:p-6"
       >
         <div className="flex flex-wrap items-center gap-3">
-          <h3 className="text-lg font-bold tracking-tight text-foreground">
+          <h3 className="prep-title font-bold text-foreground">
             {guide.name}
           </h3>
-          <span className="rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
+          <span className="prep-mono inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+            />
             Last verified: {guide.lastVerified}
           </span>
         </div>
@@ -66,33 +71,67 @@ export default function PrepGuides({
           href={guide.officialUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-accent bg-accent px-4 py-2 text-sm font-semibold text-slate-900 transition-colors hover:border-accent-hover hover:bg-accent-hover"
+          className="prep-btn mt-4 inline-flex items-center gap-1.5 rounded-lg border border-accent bg-accent px-4 py-2 text-sm font-semibold text-slate-900 hover:border-accent-hover hover:bg-accent-hover"
         >
-          {guide.officialUrlLabel} ↗
+          {guide.officialUrlLabel}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-3.5 w-3.5"
+          >
+            <path d="M5 11 11 5M6 5h5v5" />
+          </svg>
         </a>
 
         <div className="mt-6 grid gap-4">
           {guide.sections.map((section) => (
-            <section
-              key={section.heading}
-              className="rounded-lg border border-border bg-background/50 p-4"
-            >
+            <section key={section.heading} className="prep-card rounded-lg p-4">
               <h4 className="text-sm font-semibold text-accent">
                 {section.heading}
               </h4>
-              <ol className="mt-2.5 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted marker:font-semibold marker:text-foreground">
+              <ol className="mt-4 space-y-3.5">
                 {section.steps.map((step, index) => (
-                  <li key={index}>{step}</li>
+                  <li
+                    key={index}
+                    className="relative flex items-start gap-3 after:absolute after:left-[11px] after:top-6 after:h-[calc(100%-10px)] after:w-px after:bg-border last:after:hidden"
+                  >
+                    <span className="prep-mono relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-accent/35 bg-surface text-[11px] font-bold text-accent">
+                      {index + 1}
+                    </span>
+                    <span className="min-w-0 flex-1 pt-0.5 text-sm leading-relaxed text-muted">
+                      {step}
+                    </span>
+                  </li>
                 ))}
               </ol>
             </section>
           ))}
         </div>
 
-        <div className="mt-5 rounded-lg border border-amber-400/40 bg-amber-400/10 p-4">
-          <p className="text-sm font-semibold text-accent">
-            Platform gotcha: {guide.gotchaTitle}
-          </p>
+        <div className="mt-5 rounded-lg border border-amber-400/30 border-l-2 border-l-accent bg-amber-400/10 p-4">
+          <div className="flex items-center gap-2">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4 w-4 shrink-0 text-accent"
+            >
+              <circle cx="10" cy="10" r="7.5" />
+              <path d="M10 9.25v4M10 6.5h.01" />
+            </svg>
+            <p className="text-sm font-semibold text-accent">
+              Platform gotcha: {guide.gotchaTitle}
+            </p>
+          </div>
           <p className="mt-1.5 text-sm leading-relaxed text-foreground">
             {guide.gotchaBody}
           </p>
@@ -103,7 +142,7 @@ export default function PrepGuides({
             <button
               type="button"
               onClick={onJumpToEmailCheck}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-accent bg-accent/10 px-4 py-2 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-slate-900"
+              className="prep-btn inline-flex items-center gap-1.5 rounded-lg border border-accent bg-accent/10 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent hover:text-slate-900"
             >
               Run the Email Spoof Check on your domain →
             </button>

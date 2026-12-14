@@ -40,7 +40,23 @@ function SafeWordSheet({ payload }: { payload: PrintPayload }) {
   ];
 
   return (
-    <div className="rounded-lg border-2 border-dashed border-slate-500 p-5 sm:p-7">
+    <div className="relative rounded-lg border-2 border-dashed border-slate-500 p-5 sm:p-7">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.8}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="absolute -top-3 right-5 h-6 w-6 rounded-full bg-white text-slate-500"
+      >
+        <circle cx="6" cy="6" r="3" />
+        <path d="M8.12 8.12 12 12" />
+        <path d="M20 4 8.12 15.88" />
+        <circle cx="6" cy="18" r="3" />
+        <path d="M14.8 14.8 20 20" />
+      </svg>
       <p className="text-center text-[11px] font-bold uppercase tracking-widest text-slate-500">
         Wallet / Fridge Card · Cut along the dashed line
       </p>
@@ -241,7 +257,7 @@ export default function PrintPreviewModal({ payload, onClose }: PrintPreviewModa
 
   return createPortal(
     <div
-      className="prep-print-portal fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/80 p-4 sm:p-8"
+      className="prep-print-portal overscroll-contain fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/80 p-4 sm:p-8"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -252,34 +268,34 @@ export default function PrintPreviewModal({ payload, onClose }: PrintPreviewModa
         aria-modal="true"
         aria-labelledby="prep-print-title"
         tabIndex={-1}
-        className="w-full max-w-3xl outline-none"
+        className="prep-modal-enter w-full max-w-3xl outline-none"
       >
         <div className="no-print mb-4 flex flex-wrap items-center justify-end gap-2">
           <button
             type="button"
             onClick={handleCopy}
             aria-live="polite"
-            className="min-w-28 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+            className="prep-btn min-w-28 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             {copied ? "Copied!" : "Copy Text"}
           </button>
           <button
             type="button"
             onClick={() => window.print()}
-            className="rounded-lg bg-accent px-3.5 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-accent-hover"
+            className="prep-btn rounded-lg bg-accent px-3.5 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-accent-hover"
           >
             Print / Save PDF
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+            className="prep-btn rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             Close (Esc)
           </button>
         </div>
 
-        <div className="prep-print-sheet rounded-xl bg-white p-6 text-slate-900 shadow-2xl sm:p-10">
+        <div className="prep-print-sheet prep-paper-card rounded-xl p-6 text-slate-900 sm:p-10">
           {payload.kind === "safeword" ? (
             <SafeWordSheet payload={payload} />
           ) : payload.kind === "checklist" ? (

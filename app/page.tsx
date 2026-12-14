@@ -130,54 +130,194 @@ export default async function Home() {
       </section>
 
       <section aria-labelledby="prep-kit-callout">
-        <div className="rounded-2xl border border-accent/40 bg-surface p-6 sm:p-7">
+        <div className="prep-hero-surface rounded-2xl p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
-              Free Public-Service Toolkit
-            </p>
-            <span className="rounded-full border border-border bg-background/70 px-3 py-0.5 text-xs text-muted">
-              No logins · No tracking · No ads
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-accent">
+              <svg
+                className="h-4 w-4 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3l7 3v5c0 4.97-3.05 9.18-7 10-3.95-.82-7-5.03-7-10V6l7-3z" />
+                <path d="M9.5 12.2l1.8 1.8 3.7-4" />
+              </svg>
+              <span className="prep-mono tracking-wide">
+                Free Public-Service Toolkit
+              </span>
+            </span>
+            <span className="prep-mono inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                aria-hidden="true"
+              />
+              Zero logins · Zero tracking
             </span>
           </div>
+
           <h2
             id="prep-kit-callout"
-            className="mt-2 text-2xl font-bold tracking-tight text-foreground"
+            className="prep-title mt-3 font-bold text-foreground"
           >
             AI-Era Security Prep Kit
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            Practical, calm steps to protect yourself, older parents, and your
-            small business from AI voice cloning, real-time phishing, and
-            business email spoofing — built to share with anyone.
+          <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-muted sm:text-[15px]">
+            Calm, step-by-step protection against AI voice cloning, real-time
+            phishing, and business email spoofing — built for individuals, older
+            parents, and small teams.
           </p>
-          <div className="mt-4 grid gap-2.5 text-xs text-foreground/90 sm:grid-cols-2">
-            <div className="rounded-lg border border-border/80 bg-background/50 px-3.5 py-2.5">
-              <span className="font-semibold text-accent">Role Checklist</span>{" "}
-              — 15-min quick wins &amp; weekend lockdown saved in your browser
-            </div>
-            <div className="rounded-lg border border-border/80 bg-background/50 px-3.5 py-2.5">
-              <span className="font-semibold text-accent">Click-Path Guides</span>{" "}
-              — Kill SMS recovery &amp; add passkeys on Google, Apple &amp; Microsoft
-            </div>
-            <div className="rounded-lg border border-border/80 bg-background/50 px-3.5 py-2.5">
-              <span className="font-semibold text-accent">Printable Cards</span>{" "}
-              — Family Safe-Word fridge card &amp; Small Business Wire SOP
-            </div>
-            <div className="rounded-lg border border-border/80 bg-background/50 px-3.5 py-2.5">
-              <span className="font-semibold text-accent">Email Spoof Check</span>{" "}
-              — Browser-side SPF/DMARC/DKIM check with zero server logging
-            </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <Link
+              href="/prep#checklist"
+              className="prep-card prep-card-hover prep-btn group flex items-start gap-3 rounded-xl p-3.5"
+            >
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 text-accent">
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="4" y="4" width="16" height="16" rx="3" />
+                  <path d="M8.5 12.5l2.3 2.3 4.7-5.1" />
+                </svg>
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-foreground transition-colors group-hover:text-accent">
+                  Role &amp; Sprint Checklist
+                </p>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                  15-min quick wins and weekend lockdown saved locally in your
+                  browser.
+                </p>
+              </div>
+            </Link>
+
+            <Link
+              href="/prep#guides"
+              className="prep-card prep-card-hover prep-btn group flex items-start gap-3 rounded-xl p-3.5"
+            >
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 text-accent">
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="8" cy="15" r="4" />
+                  <path d="M10.85 12.15L19 4" />
+                  <path d="M18 5l2 2" />
+                  <path d="M15 8l2 2" />
+                </svg>
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-foreground transition-colors group-hover:text-accent">
+                  Direct Click-Path Guides
+                </p>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                  Exact menus to add passkeys and kill SMS recovery on Google,
+                  Apple, and Microsoft.
+                </p>
+              </div>
+            </Link>
+
+            <Link
+              href="/prep#templates"
+              className="prep-card prep-card-hover prep-btn group flex items-start gap-3 rounded-xl p-3.5"
+            >
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 text-accent">
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 9V4h12v5" />
+                  <rect x="6" y="14" width="12" height="6" rx="1" />
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                </svg>
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-foreground transition-colors group-hover:text-accent">
+                  Printable Cards &amp; SOPs
+                </p>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                  Family Safe-Word fridge card, Wire Callback SOP, and voicemail
+                  reset script.
+                </p>
+              </div>
+            </Link>
+
+            <Link
+              href="/prep#email-check"
+              className="prep-card prep-card-hover prep-btn group flex items-start gap-3 rounded-xl p-3.5"
+            >
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 text-accent">
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 7l9 6 9-6" />
+                </svg>
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-foreground transition-colors group-hover:text-accent">
+                  Live Email Spoof Check
+                </p>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                  Instant browser-side SPF, DMARC &amp; DKIM check with zero
+                  server logging.
+                </p>
+              </div>
+            </Link>
           </div>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
+
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
               href="/prep"
-              className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-accent-hover"
+              className="prep-btn inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-accent-hover"
             >
-              Open the Prep Kit &rarr;
+              <span>Open the Prep Kit</span>
+              <svg
+                className="h-4 w-4"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 10h12M11 5l5 5-5 5" />
+              </svg>
             </Link>
             <Link
               href="/prep#triage"
-              className="rounded-full border border-border bg-background/60 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+              className="prep-btn rounded-full border border-border bg-background/70 px-4 py-2.5 text-sm font-medium text-foreground hover:border-accent/70 hover:text-accent"
             >
               Take the 60-sec check
             </Link>

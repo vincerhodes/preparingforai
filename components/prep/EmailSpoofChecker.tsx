@@ -16,24 +16,114 @@ const EXAMPLE_CHIPS: Array<{ grade: OverallGrade; label: string }> = [
   { grade: "pass", label: "See example: Pass" },
 ];
 
+type IconProps = { className?: string };
+
+function ShieldCheckIcon({ className }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  );
+}
+
+function AlertTriangleIcon({ className }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+      <path d="M12 9v4M12 17h.01" />
+    </svg>
+  );
+}
+
+function ShieldXIcon({ className }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      <path d="m14.5 9.5-5 5M9.5 9.5l5 5" />
+    </svg>
+  );
+}
+
+function SpinnerIcon({ className }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      className={`animate-spin ${className ?? ""}`}
+    >
+      <circle
+        cx="12"
+        cy="12"
+        r="9"
+        stroke="currentColor"
+        strokeOpacity="0.25"
+        strokeWidth="2.5"
+      />
+      <path
+        d="M21 12a9 9 0 0 0-9-9"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 const GRADE_META: Record<
   OverallGrade,
-  { label: string; containerClass: string; badgeClass: string }
+  {
+    label: string;
+    containerClass: string;
+    badgeClass: string;
+    icon: (props: IconProps) => React.ReactElement;
+  }
 > = {
   pass: {
     label: "Pass — Strong Anti-Spoofing",
     containerClass: "border-emerald-400/40 bg-emerald-400/5",
     badgeClass: "border-emerald-400/60 bg-emerald-400/15 text-emerald-300",
+    icon: ShieldCheckIcon,
   },
   partial: {
     label: "Partial — Room to Tighten",
     containerClass: "border-amber-400/40 bg-amber-400/5",
     badgeClass: "border-amber-400/60 bg-amber-400/15 text-amber-300",
+    icon: AlertTriangleIcon,
   },
   vulnerable: {
     label: "Vulnerable — Spoofing Risk",
     containerClass: "border-rose-400/40 bg-rose-400/5",
     badgeClass: "border-rose-400/60 bg-rose-400/15 text-rose-300",
+    icon: ShieldXIcon,
   },
 };
 
@@ -53,6 +143,8 @@ const STATUS_META: Record<CheckStatus, { label: string; className: string }> = {
 };
 
 type ProtocolKey = "spf" | "dmarc" | "dkim";
+
+const PROTOCOL_KEYS: ProtocolKey[] = ["spf", "dmarc", "dkim"];
 
 async function copyTextToClipboard(text: string): Promise<boolean> {
   try {
@@ -155,7 +247,7 @@ export default function EmailSpoofChecker() {
     return (
       <section
         key={protocol}
-        className="rounded-xl border border-border bg-surface p-5"
+        className="prep-card prep-card-hover min-w-0 rounded-xl p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h4 className="text-base font-bold text-foreground">
@@ -176,13 +268,13 @@ export default function EmailSpoofChecker() {
         </p>
 
         {check.rawRecord && (
-          <pre className="mt-3 overflow-x-auto whitespace-pre-wrap break-all rounded-lg border border-border bg-background p-3 font-mono text-xs leading-relaxed text-foreground">
+          <pre className="prep-mono mt-3 min-w-0 overflow-x-auto whitespace-pre-wrap break-all rounded-lg border border-border bg-background p-3 text-xs leading-relaxed text-foreground">
             {check.rawRecord}
           </pre>
         )}
 
         {check.fixSnippet && (
-          <div className="mt-4 rounded-lg border border-emerald-400/25 bg-emerald-400/5 p-3.5">
+          <div className="mt-4 min-w-0 rounded-lg border border-emerald-400/25 bg-emerald-400/5 p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
                 Suggested fix
@@ -191,7 +283,7 @@ export default function EmailSpoofChecker() {
                 <button
                   type="button"
                   onClick={() => handleCopyFix(protocol, check)}
-                  className="rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+                  className="prep-btn rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-semibold text-foreground hover:border-accent hover:text-accent"
                 >
                   Copy fix
                 </button>
@@ -205,7 +297,7 @@ export default function EmailSpoofChecker() {
                 )}
               </div>
             </div>
-            <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-all rounded-md border border-border bg-background p-2.5 font-mono text-xs leading-relaxed text-foreground">
+            <pre className="prep-mono mt-2 min-w-0 overflow-x-auto whitespace-pre-wrap break-all rounded-md border border-border bg-background p-2.5 text-xs leading-relaxed text-foreground">
               {check.fixSnippet}
             </pre>
             {check.fixNote && (
@@ -220,18 +312,31 @@ export default function EmailSpoofChecker() {
   }
 
   const gradeMeta = report ? GRADE_META[report.overallGrade] : null;
+  const GradeIcon = gradeMeta?.icon ?? null;
 
   return (
     <div className="space-y-5">
       <div
         role="note"
-        className="rounded-lg border border-border bg-surface px-4 py-3 text-sm leading-relaxed text-muted"
+        className="prep-card flex items-start gap-2.5 rounded-xl px-4 py-3 text-sm leading-relaxed text-muted"
       >
-        <span className="mr-1.5" aria-hidden="true">
-          🔒
+        <svg
+          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+        <span>
+          Runs directly from your browser via Cloudflare DNS-over-HTTPS (1.1.1.1).
+          Preparing for AI never sees or logs the domain you check.
         </span>
-        Runs directly from your browser via Cloudflare DNS-over-HTTPS (1.1.1.1).
-        Preparing for AI never sees or logs the domain you check.
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-3">
@@ -239,28 +344,28 @@ export default function EmailSpoofChecker() {
           <label htmlFor="spoof-domain-input" className="sr-only">
             Domain name to check
           </label>
-          <input
-            id="spoof-domain-input"
-            type="text"
-            value={domainInput}
-            onChange={(event) => setDomainInput(event.target.value)}
-            placeholder="e.g. yourcompany.co.uk"
-            autoComplete="off"
-            spellCheck={false}
-            className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none"
-          />
+          <div className="min-w-0 flex-1 rounded-lg border border-border bg-surface transition-colors focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/45">
+            <input
+              id="spoof-domain-input"
+              type="text"
+              value={domainInput}
+              onChange={(event) => setDomainInput(event.target.value)}
+              placeholder="e.g. yourcompany.co.uk"
+              autoComplete="off"
+              spellCheck={false}
+              autoCapitalize="none"
+              autoCorrect="off"
+              inputMode="url"
+              className="w-full min-w-0 rounded-lg bg-transparent px-3.5 py-2.5 text-base text-foreground placeholder:text-muted/60 focus:outline-none"
+            />
+          </div>
           <button
             type="submit"
             disabled={isChecking || !domainInput.trim()}
             aria-busy={isChecking}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-accent bg-accent px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:border-accent-hover hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="prep-btn inline-flex items-center justify-center gap-2 rounded-lg border border-accent bg-accent px-5 py-2.5 text-sm font-semibold text-slate-900 hover:border-accent-hover hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isChecking && (
-              <span
-                aria-hidden="true"
-                className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-slate-900/30 border-t-slate-900"
-              />
-            )}
+            {isChecking && <SpinnerIcon className="h-4 w-4" />}
             {isChecking ? "Checking…" : "Check Domain"}
           </button>
         </div>
@@ -272,7 +377,7 @@ export default function EmailSpoofChecker() {
               key={chip.grade}
               type="button"
               onClick={() => handleExampleClick(chip.grade)}
-              className="rounded-full border border-dashed border-border bg-transparent px-3 py-1 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+              className="prep-btn prep-mono rounded-full border border-dashed border-border bg-transparent px-3 py-1 text-xs text-muted hover:border-accent hover:text-accent"
             >
               {chip.label}
             </button>
@@ -281,9 +386,14 @@ export default function EmailSpoofChecker() {
       </form>
 
       {isChecking && (
-        <p role="status" className="text-sm text-muted">
-          Querying Cloudflare DNS-over-HTTPS for records…
-        </p>
+        <div
+          role="status"
+          aria-live="polite"
+          className="prep-card flex items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm text-muted"
+        >
+          <SpinnerIcon className="h-4 w-4 shrink-0 text-accent" />
+          <span>Querying Cloudflare DNS-over-HTTPS for records…</span>
+        </div>
       )}
 
       {error && (
@@ -301,14 +411,15 @@ export default function EmailSpoofChecker() {
       )}
 
       {report && gradeMeta && (
-        <div aria-live="polite" className="space-y-4">
+        <div aria-live="polite" className="prep-panel-enter space-y-4">
           <section
-            className={`rounded-xl border p-5 ${gradeMeta.containerClass}`}
+            className={`rounded-xl border p-4 sm:p-5 ${gradeMeta.containerClass}`}
           >
             <div className="flex flex-wrap items-center gap-2.5">
               <span
-                className={`rounded-full border px-3.5 py-1 text-sm font-extrabold tracking-tight ${gradeMeta.badgeClass}`}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-sm font-extrabold tracking-tight ${gradeMeta.badgeClass}`}
               >
+                {GradeIcon && <GradeIcon className="h-4 w-4" />}
                 {gradeMeta.label}
               </span>
               {report.isDemo && (
@@ -318,7 +429,7 @@ export default function EmailSpoofChecker() {
               )}
             </div>
             <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-              <h3 className="break-all text-lg font-bold text-foreground">
+              <h3 className="prep-mono break-all text-lg font-bold text-foreground">
                 {report.domain}
               </h3>
               <span className="text-xs text-muted">
@@ -328,9 +439,31 @@ export default function EmailSpoofChecker() {
             <p className="mt-2 text-sm leading-relaxed text-foreground">
               {report.overallSummary}
             </p>
+
+            <div className="mt-4 grid grid-cols-3 gap-1.5 sm:gap-2.5">
+              {PROTOCOL_KEYS.map((protocol) => {
+                const check = report[protocol];
+                const statusMeta = STATUS_META[check.status];
+                return (
+                  <div
+                    key={protocol}
+                    className="min-w-0 rounded-lg border border-border bg-background/60 p-2 sm:p-3"
+                  >
+                    <span className="prep-mono block text-[11px] font-bold uppercase tracking-wider text-foreground">
+                      {check.protocol}
+                    </span>
+                    <span
+                      className={`mt-1.5 inline-block rounded-full border px-1.5 py-0.5 text-center text-[10px] font-semibold leading-tight sm:px-2.5 sm:text-xs ${statusMeta.className}`}
+                    >
+                      {statusMeta.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
           </section>
 
-          <div className="grid gap-4">
+          <div className="grid min-w-0 gap-4">
             {renderProtocolCard("spf", report.spf)}
             {renderProtocolCard("dmarc", report.dmarc)}
             {renderProtocolCard("dkim", report.dkim)}

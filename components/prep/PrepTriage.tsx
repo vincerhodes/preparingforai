@@ -51,7 +51,7 @@ export default function PrepTriage({
     <section aria-label="60-second security check" className="space-y-6">
       <div className="rounded-xl border border-border bg-surface p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-bold uppercase tracking-widest text-accent">
               60-Second Check
             </p>
@@ -64,9 +64,35 @@ export default function PrepTriage({
               answers stay on this device.
             </p>
           </div>
-          <span className="rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-muted">
-            {answeredCount} of {totalQuestions} answered
-          </span>
+          <div className="flex items-center gap-3">
+            <div className="w-36 sm:w-44">
+              <p className="prep-mono prep-tabular text-xs font-semibold text-muted">
+                {answeredCount} of {totalQuestions} answered
+              </p>
+              <div
+                role="progressbar"
+                aria-label="Check progress"
+                aria-valuemin={0}
+                aria-valuemax={totalQuestions}
+                aria-valuenow={answeredCount}
+                className="mt-1.5 h-1 overflow-hidden rounded-full bg-border"
+              >
+                <div
+                  className="h-full rounded-full bg-accent transition-all duration-300"
+                  style={{ width: `${(answeredCount / totalQuestions) * 100}%` }}
+                />
+              </div>
+            </div>
+            {answeredCount > 0 && (
+              <button
+                type="button"
+                onClick={onResetAnswers}
+                className="text-xs font-medium text-muted underline-offset-4 transition-colors hover:text-accent hover:underline"
+              >
+                Retake check
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -74,13 +100,12 @@ export default function PrepTriage({
         {TRIAGE_QUESTIONS.map((question, index) => {
           const selected = answers[question.id];
           return (
-            <fieldset
-              key={question.id}
-              className="rounded-xl border border-border bg-surface p-4 sm:p-5"
-            >
+            <fieldset key={question.id} className="prep-card rounded-xl p-4 sm:p-5">
               <legend className="sr-only">Question {index + 1}</legend>
               <p className="font-semibold leading-snug text-foreground">
-                <span className="mr-2 text-sm font-medium text-muted">Q{index + 1}</span>
+                <span className="prep-mono mr-2 inline-flex h-6 min-w-6 -translate-y-px items-center justify-center rounded-full border border-border bg-background px-1.5 align-middle text-xs font-semibold text-accent">
+                  Q{index + 1}
+                </span>
                 {question.prompt}
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">{question.helpText}</p>
@@ -97,9 +122,9 @@ export default function PrepTriage({
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => onAnswer(question.id, option.value)}
-                      className={`rounded-full border px-5 py-2 text-sm font-semibold transition-colors ${
+                      className={`prep-btn min-h-[40px] rounded-full border px-5 py-2 text-sm font-semibold transition-colors ${
                         isActive
-                          ? "border-accent bg-accent/15 text-accent"
+                          ? "border-accent bg-accent/15 text-accent font-semibold"
                           : "border-border bg-background text-foreground hover:border-accent/60 hover:text-accent"
                       }`}
                     >
@@ -117,10 +142,10 @@ export default function PrepTriage({
         <section
           aria-live="polite"
           aria-labelledby="prep-triage-results-title"
-          className={`rounded-2xl border p-5 transition-all sm:p-6 ${
+          className={`rounded-2xl p-5 transition-all sm:p-6 ${
             allAnswered
-              ? "border-accent/45 bg-surface shadow-lg shadow-black/10"
-              : "border-border bg-surface/70"
+              ? "prep-hero-surface shadow-lg shadow-black/10"
+              : "border border-border bg-surface/70"
           }`}
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -145,7 +170,7 @@ export default function PrepTriage({
               <button
                 type="button"
                 onClick={() => onJumpToChecklistItem("backup-codes-offline")}
-                className="mt-4 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+                className="prep-btn mt-4 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
               >
                 Jump to bonus hardening in the checklist →
               </button>
@@ -155,17 +180,23 @@ export default function PrepTriage({
               {recommendations.map((rec, index) => (
                 <li
                   key={rec.questionId}
-                  className="rounded-xl border border-border bg-background/60 p-4 sm:p-5"
+                  className="rounded-xl border border-border bg-surface/70 p-4 sm:p-5"
                 >
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span
+                      aria-label={`Fix ${index + 1}`}
+                      className="prep-mono flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-slate-900"
+                    >
+                      {index + 1}
+                    </span>
                     <span
                       className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${
                         rec.severity === "high"
-                          ? "border-accent/50 bg-accent/10 text-accent"
-                          : "border-border bg-surface text-muted"
+                          ? "border-accent/50 bg-accent/15 text-accent"
+                          : "border-border bg-background/60 text-muted"
                       }`}
                     >
-                      Fix #{index + 1} · {rec.severity === "high" ? "High impact" : "Worth doing"}
+                      {rec.severity === "high" ? "Highest Priority" : "Quick Win"}
                     </span>
                   </div>
                   <h4 className="mt-2.5 font-semibold leading-snug text-foreground">
@@ -176,7 +207,7 @@ export default function PrepTriage({
                     <button
                       type="button"
                       onClick={() => onJumpToChecklistItem(rec.checklistItemId)}
-                      className="rounded-lg bg-accent px-3.5 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-accent-hover"
+                      className="prep-btn rounded-lg bg-accent px-3.5 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-accent-hover"
                     >
                       Go to checklist item →
                     </button>
@@ -184,7 +215,7 @@ export default function PrepTriage({
                       <button
                         type="button"
                         onClick={() => onJumpToGuide(rec.guidePlatformId!)}
-                        className="rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+                        className="prep-btn rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
                       >
                         Open click-path guide →
                       </button>
@@ -193,7 +224,7 @@ export default function PrepTriage({
                       <button
                         type="button"
                         onClick={() => onJumpToTemplate(rec.templateId!)}
-                        className="rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+                        className="prep-btn rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
                       >
                         {TEMPLATE_ACTION_LABELS[rec.templateId]}
                       </button>
@@ -202,7 +233,7 @@ export default function PrepTriage({
                       <button
                         type="button"
                         onClick={onJumpToEmailCheck}
-                        className="rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+                        className="prep-btn rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
                       >
                         Run Email Spoof Check →
                       </button>

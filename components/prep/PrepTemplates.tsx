@@ -164,12 +164,12 @@ export default function PrepTemplates({
   }
 
   const secondaryButtonClass =
-    "inline-flex items-center rounded-lg border border-border bg-background/60 px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent";
+    "prep-btn inline-flex items-center rounded-lg border border-border bg-background/60 px-3.5 py-2 text-sm font-semibold text-foreground hover:border-accent hover:text-accent";
   const primaryButtonClass =
-    "inline-flex items-center rounded-lg border border-accent bg-accent px-3.5 py-2 text-sm font-semibold text-slate-900 transition-colors hover:border-accent-hover hover:bg-accent-hover";
+    "prep-btn inline-flex items-center rounded-lg border border-accent bg-accent px-3.5 py-2 text-sm font-semibold text-slate-900 hover:border-accent-hover hover:bg-accent-hover";
 
   const inputClass =
-    "rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted/60 focus:border-accent focus:outline-none";
+    "rounded-lg border border-border bg-background px-3 py-2 text-base text-foreground transition-colors placeholder:text-muted/60 focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-1 focus-visible:ring-offset-background";
   const labelClass = "grid gap-1.5 text-xs font-medium text-muted";
 
   const codewordDisplay = safeWordData.codeword.trim() || "____________________";
@@ -195,7 +195,19 @@ export default function PrepTemplates({
         highlighted={highlightedTemplateId === "safeword"}
       >
         <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-emerald-300">
-          <span aria-hidden="true">🔒</span>
+          <svg
+            className="h-3.5 w-3.5 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="4" y="11" width="16" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
           Typed details stay in your browser memory only and are never sent anywhere.
         </p>
 
@@ -211,6 +223,7 @@ export default function PrepTemplates({
               }
               placeholder="e.g. Pancake Rocket"
               autoComplete="off"
+              spellCheck={false}
               className={inputClass}
             />
           </label>
@@ -225,6 +238,7 @@ export default function PrepTemplates({
               }
               placeholder="e.g. Alex"
               autoComplete="off"
+              spellCheck={false}
               className={inputClass}
             />
           </label>
@@ -239,6 +253,7 @@ export default function PrepTemplates({
               }
               placeholder="e.g. 0400 123 456"
               autoComplete="off"
+              spellCheck={false}
               className={inputClass}
             />
           </label>
@@ -253,6 +268,7 @@ export default function PrepTemplates({
               }
               placeholder="e.g. Sam"
               autoComplete="off"
+              spellCheck={false}
               className={inputClass}
             />
           </label>
@@ -267,42 +283,52 @@ export default function PrepTemplates({
               }
               placeholder="e.g. 0400 654 321"
               autoComplete="off"
+              spellCheck={false}
               className={inputClass}
             />
           </label>
         </div>
 
-        <div
-          aria-live="polite"
-          className="mt-5 rounded-lg border border-black/10 bg-white p-5 text-xs leading-relaxed text-black shadow-md"
-        >
-          <p className="text-sm font-extrabold tracking-wide">
-            FAMILY &amp; TEAM SAFE-WORD CARD
-          </p>
-          <p className="text-[11px] text-neutral-600">
-            Keep on the fridge or in your wallet — preparingforai.net/prep
-          </p>
-          <hr className="my-3 border-t-2 border-black" />
-          <p className="text-sm">
-            <span className="font-bold">OUR SAFE-WORD:</span>{" "}
-            <span className="font-semibold">{codewordDisplay}</span>
-          </p>
-          <p className="mt-3 font-bold">
-            IF YOU GET AN URGENT CALL ASKING FOR MONEY, GIFT CARDS, OR LOGIN CODES:
-          </p>
-          <ol className="mt-1 list-decimal space-y-0.5 pl-4">
-            <li>STOP — Caller ID can be faked and voices can be cloned with AI.</li>
-            <li>ASK — &quot;What is our safe-word?&quot; (Never hint at it.)</li>
-            <li>HANG UP — If they make excuses or rush you, hang up immediately.</li>
-            <li>CALL BACK — Dial one of the saved numbers below to verify:</li>
-          </ol>
-          <ul className="mt-1 list-disc space-y-0.5 pl-7 font-medium">
-            <li>{primaryDisplay}</li>
-            <li>{backupDisplay}</li>
-          </ul>
-          <p className="mt-3 text-[11px] italic text-neutral-700">
-            Real family members and real banks will NEVER be angry if you hang up and call them back.
-          </p>
+        <div className="prep-paper-mat mt-5 rounded-xl p-4 sm:p-5">
+          <div
+            aria-live="polite"
+            className="prep-paper-card rounded-lg border-2 border-dashed border-slate-300 p-4 text-xs leading-relaxed sm:p-5"
+          >
+            <p className="text-sm font-extrabold tracking-wide text-slate-900">
+              FAMILY &amp; TEAM SAFE-WORD CARD
+            </p>
+            <p className="text-[11px] text-slate-500">
+              Keep on the fridge or in your wallet — preparingforai.net/prep
+            </p>
+            <hr className="my-3 border-t-2 border-slate-900" />
+            <p className="prep-mono break-words rounded-md border border-amber-300 bg-amber-100 px-3 py-2 text-sm font-bold text-slate-900">
+              OUR SAFE-WORD: {codewordDisplay}
+            </p>
+            <p className="mt-3 font-bold text-slate-900">
+              IF YOU GET AN URGENT CALL ASKING FOR MONEY, GIFT CARDS, OR LOGIN CODES:
+            </p>
+            <ol className="mt-1.5 list-decimal space-y-1 pl-4 marker:font-bold marker:text-slate-900">
+              <li className="pl-1">
+                <strong className="font-bold text-slate-900">STOP</strong> — Caller ID can be faked and voices can be cloned with AI.
+              </li>
+              <li className="pl-1">
+                <strong className="font-bold text-slate-900">ASK</strong> — &quot;What is our safe-word?&quot; (Never hint at it.)
+              </li>
+              <li className="pl-1">
+                <strong className="font-bold text-slate-900">HANG UP</strong> — If they make excuses or rush you, hang up immediately.
+              </li>
+              <li className="pl-1">
+                <strong className="font-bold text-slate-900">CALL BACK</strong> — Dial one of the saved numbers below to verify:
+              </li>
+            </ol>
+            <ul className="mt-1 list-disc space-y-0.5 break-words pl-6 font-medium text-slate-800">
+              <li>{primaryDisplay}</li>
+              <li>{backupDisplay}</li>
+            </ul>
+            <p className="mt-3 text-[11px] italic text-slate-600">
+              Real family members and real banks will NEVER be angry if you hang up and call them back.
+            </p>
+          </div>
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -338,9 +364,11 @@ export default function PrepTemplates({
         description="One page of out-of-band verification policy. Print it, sign it, and pin it next to whoever pays the invoices."
         highlighted={highlightedTemplateId === "wire-sop"}
       >
-        <pre className="mt-4 max-h-56 overflow-y-auto whitespace-pre-wrap rounded-lg border border-black/10 bg-white p-4 font-mono text-[11px] leading-relaxed text-black shadow-md">
-          {WIRE_SOP_TEXT}
-        </pre>
+        <div className="prep-paper-mat mt-4 rounded-xl p-4 sm:p-5">
+          <pre className="prep-paper-card prep-mono max-h-56 overflow-y-auto whitespace-pre-wrap rounded-lg border border-black/5 p-4 text-[11px] leading-relaxed">
+            {WIRE_SOP_TEXT}
+          </pre>
+        </div>
         <p className="mt-2 text-xs text-muted">
           Scroll to read the full policy — Copy Text and Print / Save PDF include the complete 1-page SOP.
         </p>
@@ -376,9 +404,11 @@ export default function PrepTemplates({
         description="AI voice cloning needs only 3–10 seconds of clean audio. Switch your personal greeting to the carrier default or a neutral script."
         highlighted={highlightedTemplateId === "voicemail"}
       >
-        <pre className="mt-4 max-h-56 overflow-y-auto whitespace-pre-wrap rounded-lg border border-black/10 bg-white p-4 font-mono text-[11px] leading-relaxed text-black shadow-md">
-          {VOICEMAIL_SCRIPT_TEXT}
-        </pre>
+        <div className="prep-paper-mat mt-4 rounded-xl p-4 sm:p-5">
+          <pre className="prep-paper-card prep-mono max-h-56 overflow-y-auto whitespace-pre-wrap rounded-lg border border-black/5 p-4 text-[11px] leading-relaxed">
+            {VOICEMAIL_SCRIPT_TEXT}
+          </pre>
+        </div>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button
             type="button"
@@ -412,7 +442,7 @@ export default function PrepTemplates({
         highlighted={highlightedTemplateId === "checklist-export"}
       >
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <span className="text-sm font-bold text-foreground">
+          <span className="prep-tabular text-sm font-bold text-foreground">
             {doneCount} of {CHECKLIST_ITEMS.length} completed
           </span>
           <div
@@ -425,9 +455,11 @@ export default function PrepTemplates({
             />
           </div>
         </div>
-        <pre className="mt-4 max-h-56 overflow-y-auto whitespace-pre-wrap rounded-lg border border-black/10 bg-white p-4 font-mono text-[11px] leading-relaxed text-black shadow-md">
-          {checklistMarkdown}
-        </pre>
+        <div className="prep-paper-mat mt-4 rounded-xl p-4 sm:p-5">
+          <pre className="prep-paper-card prep-mono max-h-56 overflow-y-auto whitespace-pre-wrap rounded-lg border border-black/5 p-4 text-[11px] leading-relaxed">
+            {checklistMarkdown}
+          </pre>
+        </div>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button
             type="button"

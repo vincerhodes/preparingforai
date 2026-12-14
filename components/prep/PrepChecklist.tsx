@@ -50,7 +50,7 @@ function FilterPill({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+      className={`prep-btn rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
         active
           ? "border-accent bg-accent font-semibold text-slate-900"
           : "border-border bg-surface text-muted hover:border-accent/60 hover:text-accent"
@@ -91,21 +91,50 @@ function ChecklistCard({
   return (
     <li
       ref={itemRef}
-      className={`rounded-xl border bg-surface p-4 transition-all sm:p-5 ${
+      className={`prep-card prep-card-hover scroll-mt-24 rounded-xl p-4 sm:p-5 ${
         highlighted
           ? "border-accent ring-2 ring-accent"
-          : "border-border hover:border-accent/40"
+          : checked
+            ? "border-emerald-400/25 bg-emerald-950/15 opacity-80"
+            : item.priority === "p1"
+              ? "border-l-2 border-l-accent/80"
+              : ""
       }`}
     >
       <div className="flex items-start gap-3.5">
-        <input
-          type="checkbox"
-          id={`prep-check-${item.id}`}
-          checked={checked}
-          onChange={onToggle}
-          aria-label={item.title}
-          className="mt-1 h-5 w-5 shrink-0 cursor-pointer rounded border-border accent-accent"
-        />
+        <label
+          htmlFor={`prep-check-${item.id}`}
+          className="mt-0.5 block shrink-0 cursor-pointer"
+        >
+          <input
+            type="checkbox"
+            id={`prep-check-${item.id}`}
+            checked={checked}
+            onChange={onToggle}
+            aria-label={item.title}
+            className="sr-only peer"
+          />
+          <span
+            aria-hidden="true"
+            className={`flex h-[22px] w-[22px] items-center justify-center rounded-md border transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-accent peer-focus-visible:outline-offset-2 ${
+              checked
+                ? "border-accent bg-accent text-slate-950"
+                : "border-slate-600 bg-background"
+            }`}
+          >
+            <svg viewBox="0 0 24 24" fill="none" className="h-3.5 w-3.5">
+              <path
+                d="M5 12.5l4.2 4.2L19 7"
+                stroke="currentColor"
+                strokeWidth={2.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="prep-check-path"
+                data-checked={checked ? "true" : "false"}
+              />
+            </svg>
+          </span>
+        </label>
         <div className="min-w-0 flex-1">
           <label htmlFor={`prep-check-${item.id}`} className="block cursor-pointer">
             <span
@@ -126,7 +155,7 @@ function ChecklistCard({
             >
               {PRIORITY_META[item.priority].badge}
             </span>
-            <span className="rounded-full border border-border bg-background px-2.5 py-0.5 font-medium text-foreground">
+            <span className="prep-mono rounded-full border border-border bg-background px-2.5 py-0.5 font-medium text-foreground">
               ~{item.minutes} min
             </span>
             <span className="rounded-full border border-border bg-background px-2.5 py-0.5 text-muted">
@@ -141,22 +170,25 @@ function ChecklistCard({
               aria-expanded={expanded}
               aria-controls={whyId}
               onClick={onToggleExpand}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
+              className="prep-btn inline-flex items-center gap-1.5 rounded-lg text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
             >
               Why this matters (60s)
-              <span
+              <svg
                 aria-hidden="true"
-                className={`text-xs transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                className={`h-4 w-4 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
               >
-                ▾
-              </span>
+                <path
+                  fillRule="evenodd"
+                  clipRule="evenodd"
+                  d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.94l3.71-3.71a.75.75 0 1 1 1.06 1.06l-4.24 4.24a.75.75 0 0 1-1.06 0L5.25 8.29a.75.75 0 0 1-.02-1.08Z"
+                />
+              </svg>
             </button>
 
-            <div
-              id={whyId}
-              hidden={!expanded}
-              className="mt-3 border-t border-border pt-3"
-            >
+            <div className="prep-accordion" data-open={expanded ? "true" : "false"}>
+              <div id={whyId} className="mt-3 border-t border-border pt-3">
               <p className="text-sm leading-relaxed text-muted">{item.whyItMatters}</p>
 
               {(item.guideLink || item.templateLink || item.toolLink) && (
@@ -165,7 +197,7 @@ function ChecklistCard({
                     <button
                       type="button"
                       onClick={() => onJumpToGuide(item.guideLink!.platformId)}
-                      className="rounded-lg border border-accent/50 bg-accent/10 px-3.5 py-2 text-sm font-semibold text-accent transition-colors hover:border-accent hover:bg-accent/20"
+                      className="prep-btn rounded-lg border border-accent/50 bg-accent/10 px-3.5 py-2 text-sm font-semibold text-accent transition-colors hover:border-accent hover:bg-accent/20"
                     >
                       {item.guideLink.label} →
                     </button>
@@ -174,7 +206,7 @@ function ChecklistCard({
                     <button
                       type="button"
                       onClick={() => onJumpToTemplate(item.templateLink!.templateId)}
-                      className="rounded-lg border border-accent/50 bg-accent/10 px-3.5 py-2 text-sm font-semibold text-accent transition-colors hover:border-accent hover:bg-accent/20"
+                      className="prep-btn rounded-lg border border-accent/50 bg-accent/10 px-3.5 py-2 text-sm font-semibold text-accent transition-colors hover:border-accent hover:bg-accent/20"
                     >
                       {item.templateLink.label} →
                     </button>
@@ -183,7 +215,7 @@ function ChecklistCard({
                     <button
                       type="button"
                       onClick={onJumpToEmailCheck}
-                      className="rounded-lg border border-accent/50 bg-accent/10 px-3.5 py-2 text-sm font-semibold text-accent transition-colors hover:border-accent hover:bg-accent/20"
+                      className="prep-btn rounded-lg border border-accent/50 bg-accent/10 px-3.5 py-2 text-sm font-semibold text-accent transition-colors hover:border-accent hover:bg-accent/20"
                     >
                       {item.toolLink.label} →
                     </button>
@@ -202,6 +234,7 @@ function ChecklistCard({
                   </Link>
                 </p>
               )}
+              </div>
             </div>
           </div>
         </div>
@@ -313,7 +346,7 @@ export default function PrepChecklist({
       <div className="rounded-xl border border-border bg-surface p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-56 flex-1 items-center gap-4">
-            <span className="whitespace-nowrap text-sm font-semibold text-foreground">
+            <span className="prep-mono prep-tabular whitespace-nowrap text-sm font-semibold text-foreground">
               {completedCount} of {totalCount} completed
             </span>
             <div
@@ -335,7 +368,7 @@ export default function PrepChecklist({
           <button
             type="button"
             onClick={handleOpenPrint}
-            className="rounded-lg border border-border bg-background px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+            className="prep-btn rounded-lg border border-border bg-background px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             Export / Print
           </button>
@@ -345,7 +378,7 @@ export default function PrepChecklist({
           <button
             type="button"
             onClick={onOpenTriage}
-            className="font-semibold text-accent transition-colors hover:text-accent-hover"
+            className="prep-btn rounded-lg font-semibold text-accent transition-colors hover:text-accent-hover"
           >
             Take the 60-sec check →
           </button>
@@ -416,7 +449,7 @@ export default function PrepChecklist({
                     className="text-base font-semibold text-accent"
                   >
                     {group.meta.label}
-                    <span className="ml-2 text-sm font-normal text-muted">
+                    <span className="prep-mono prep-tabular ml-2 text-sm font-normal text-muted">
                       {groupDone}/{group.items.length}
                     </span>
                   </h3>
